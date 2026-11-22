@@ -51,7 +51,7 @@ jobs:
 
           if [[ "$upstreamPaperRef" == "$currentPaperRef" ]]; then
             echo "We are already up to date :) Upstream is using $upstreamPaperRef while we are using $currentPaperRef"
-            exit 1
+            exit 0
           fi
           
           sed -i "s/^paperRef=.*/paperRef=$upstreamPaperRef/" gradle.properties
