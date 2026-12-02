@@ -9,10 +9,10 @@ The "distanceToSqr" call is a bit expensive, so avoiding it is pretty nice, arou
 We could also check if the x,y,z coordinates are equal, but for now, let's just keep the identity check, which also helps us since Minecraft's code does reuse the original delta movement Vec3 object
 
 diff --git a/net/minecraft/server/level/ServerEntity.java b/net/minecraft/server/level/ServerEntity.java
-index e46f95b19da1c14f240ec6697f22b5e220e0a835..74267a35511404c7578eb8d371b6dd24bde69128 100644
+index 48eaad3bf8093d921812a126a9414b23d1fd5bf8..b5bf0c114b324b715efb54c2e82b956152c0a824 100644
 --- a/net/minecraft/server/level/ServerEntity.java
 +++ b/net/minecraft/server/level/ServerEntity.java
-@@ -192,6 +192,7 @@ public class ServerEntity {
+@@ -195,6 +195,7 @@ public class ServerEntity {
  
                  if (this.entity.needsSync || this.trackDelta || this.entity instanceof LivingEntity livingEntity && livingEntity.isFallFlying()) {
                      Vec3 movement = this.entity.getDeltaMovement();
@@ -20,7 +20,7 @@ index e46f95b19da1c14f240ec6697f22b5e220e0a835..74267a35511404c7578eb8d371b6dd24
                      double diff = movement.distanceToSqr(this.lastSentMovement);
                      if (diff > 1.0E-7 || diff > 0.0 && movement.lengthSqr() == 0.0) {
                          this.lastSentMovement = movement;
-@@ -209,6 +210,7 @@ public class ServerEntity {
+@@ -212,6 +213,7 @@ public class ServerEntity {
                              this.synchronizer.sendToTrackingPlayers(new ClientboundSetEntityMotionPacket(this.entity.getId(), this.lastSentMovement));
                          }
                      }

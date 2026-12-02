@@ -5,10 +5,10 @@ Subject: [PATCH] Track how much MSPT each world used
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 7517b872794f3bbe556f3abbeb294f426c8da899..8631de2a5df599d4c7686d1cd977003baf5ec186 100644
+index f313fcd002b6cc47a2397bf65a8ce1dfee2c41ec..17350c1306bddca39dad7ee780b3ffcffcba58db 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1804,7 +1804,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1806,7 +1806,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
              profiler.push("tick");
  
              try {
@@ -25,7 +25,7 @@ index 7517b872794f3bbe556f3abbeb294f426c8da899..8631de2a5df599d4c7686d1cd977003b
                  CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
                  level.fillReportDetails(report);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index ea4cc487002a0edc54cc49bfbecf72be156b6af7..4cca88d5cf50efc9a029a0be5e4915e0817d3422 100644
+index 05bb47c0f62c241210dd3d7aa28b1cf4384c108d..e37b79232ff64e9d59897e160b1c020d574a2fbd 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -609,6 +609,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet

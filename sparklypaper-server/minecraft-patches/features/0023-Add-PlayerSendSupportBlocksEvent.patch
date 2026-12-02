@@ -1,0 +1,18 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MrPowerGamerBR <git@mrpowergamerbr.com>
+Date: Wed, 2 Dec 2026 13:32:07 -0300
+Subject: [PATCH] Add PlayerSendSupportBlocksEvent
+
+
+diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+index f1d1542dd50600b2b29225b0bf5334c315682b88..b12153efa9a9a865e97fbafc96ac1d5bf2ff2804 100644
+--- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
++++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
+@@ -1848,6 +1848,7 @@ public class ServerGamePacketListenerImpl
+     private void forceSendPlayerSupportBlocks() {
+         if (this.tickCount >= this.lastSupportedBlocksSend + 200) {
+             this.lastSupportedBlocksSend = this.tickCount;
++            if (!new net.sparklypower.sparklypaper.event.player.PlayerSendSupportBlocksEvent(this.player.getBukkitEntity()).callEvent()) return; // SparklyPaper - allow cancelling support block resync send
+             // LOGGER.info("Player {} standing on air - force-sending blocks below", this.player.getPlainTextName()); // Paper - Remove debug-like logging
+             AABB box = this.player.getBoundingBox();
+             double justBelow = box.minY - 1.0E-5F;
