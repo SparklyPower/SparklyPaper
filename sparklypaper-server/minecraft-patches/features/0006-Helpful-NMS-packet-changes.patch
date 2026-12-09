@@ -66,10 +66,10 @@ index 06f0088b4bdbd86c5942d523889386a81764a240..2153e70a8ee42151965d6677674c3ed3
      // Paper start - Handle oversized block entities in chunks
      private final java.util.List<net.minecraft.network.protocol.Packet<?>> extraPackets = new java.util.ArrayList<>();
 diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
-index 1b83d541378c98e3517904973e3ea4e33098a914..a73fadb96aa164aa82efa66d4678aac9a7706d4e 100644
+index 1b83d541378c98e3517904973e3ea4e33098a914..72561bd15298c29530a5b9e75aa584c5cfc0c8ab 100644
 --- a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
-@@ -51,13 +51,28 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
+@@ -51,13 +51,27 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
          final @Nullable BitSet skyChangedLightSectionFilter,
          final @Nullable BitSet blockChangedLightSectionFilter,
          final boolean modifyBlocks
@@ -77,8 +77,7 @@ index 1b83d541378c98e3517904973e3ea4e33098a914..a73fadb96aa164aa82efa66d4678aac9
 +        // Paper end - Anti-Xray
 +        // SparklyPaper start - Helpful NMS packet changes
 +        ChunkPos chunkPos = levelChunk.getPos();
-+        this(levelChunk, lightEngine, skyChangedLightSectionFilter, blockChangedLightSectionFilter, true, chunkPos.x(), chunkPos.z());
-+        // Paper end - Anti-Xray - Modify blocks
++        this(levelChunk, lightEngine, skyChangedLightSectionFilter, blockChangedLightSectionFilter, modifyBlocks, chunkPos.x(), chunkPos.z());
 +    }
 +    public ClientboundLevelChunkWithLightPacket(
 +        final LevelChunk levelChunk,
@@ -100,7 +99,7 @@ index 1b83d541378c98e3517904973e3ea4e33098a914..a73fadb96aa164aa82efa66d4678aac9
              new ClientboundLevelChunkPacketData(levelChunk, chunkPacketInfo), // Paper - Anti-Xray
              new ClientboundLightUpdatePacketData(chunkPos, lightEngine, skyChangedLightSectionFilter, blockChangedLightSectionFilter)
          );
-@@ -69,6 +84,7 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
+@@ -69,6 +83,7 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
          levelChunk.getLevel().chunkPacketBlockController.modifyBlocks(this, chunkPacketInfo);
          // Paper end - Anti-Xray - Modify blocks
      }
