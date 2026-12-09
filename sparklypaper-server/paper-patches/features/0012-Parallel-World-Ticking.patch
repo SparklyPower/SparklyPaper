@@ -294,10 +294,10 @@ index 69cdd304d255d52c9b7dc9b6a33ffdb630b79abe..e863e3653a2cce0ee8721fb439feff50
 +    // SparklyPaper end
  }
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd96573319084 100644
+index 530e062171c4b3f67bca973ee98670c3e852d90b..ceaa6a190987e4e2d0db7dbc94d4a29ab8858588 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftWorld.java
-@@ -477,6 +477,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -462,6 +462,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      private boolean unloadChunk0(int x, int z, boolean save) {
          org.spigotmc.AsyncCatcher.catchOp("chunk unload"); // Spigot
@@ -305,7 +305,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          if (!this.isChunkLoaded(x, z)) {
              return true;
          }
-@@ -493,6 +494,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -478,6 +479,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public boolean refreshChunk(int x, int z) {
@@ -313,7 +313,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          ChunkHolder playerChunk = this.world.getChunkSource().chunkMap.getVisibleChunkIfPresent(ChunkPos.pack(x, z));
          if (playerChunk == null) return false;
  
-@@ -543,6 +545,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -527,6 +529,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public boolean loadChunk(int x, int z, boolean generate) {
@@ -321,7 +321,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          org.spigotmc.AsyncCatcher.catchOp("chunk load"); // Spigot
          warnUnsafeChunk("loading a faraway chunk", x, z); // Paper
          ChunkAccess chunk = this.world.getChunkSource().getChunk(x, z, generate || isChunkGenerated(x, z) ? ChunkStatus.FULL : ChunkStatus.EMPTY, true); // Paper
-@@ -756,6 +759,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -740,6 +743,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public boolean generateTree(Location loc, TreeType type, BlockChangeDelegate delegate) {
@@ -329,7 +329,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          this.world.captureTreeGeneration = true;
          this.world.captureBlockStates = true;
          List<org.bukkit.craftbukkit.block.CraftBlockState> capturedBlockStates;
-@@ -858,6 +862,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -884,6 +888,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      private boolean createExplosion(double x, double y, double z, float power, boolean setFire, boolean breakBlocks, Entity source, Consumer<net.minecraft.world.level.ServerExplosion> configurator) {
          // Paper end - expand explosion API
@@ -337,7 +337,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          net.minecraft.world.level.Level.ExplosionInteraction explosionType;
          if (!breakBlocks) {
              explosionType = net.minecraft.world.level.Level.ExplosionInteraction.NONE; // Don't break blocks
-@@ -916,6 +921,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -942,6 +947,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public int getHighestBlockYAt(int x, int z, org.bukkit.HeightMap heightMap) {
@@ -345,7 +345,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          warnUnsafeChunk("getting a faraway chunk", x >> 4, z >> 4); // Paper
          // Transient load for this tick
          return this.world.getChunk(x >> 4, z >> 4).getHeight(CraftHeightMap.toNMS(heightMap), x, z);
-@@ -931,6 +937,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -957,6 +963,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
      @Override
      public void setBiome(int x, int y, int z, Holder<net.minecraft.world.level.biome.Biome> biome) {
          BlockPos pos = new BlockPos(x, 0, z);
@@ -353,7 +353,7 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
          if (this.world.hasChunkAt(pos)) {
              net.minecraft.world.level.chunk.LevelChunk chunk = this.world.getChunkAt(pos);
  
-@@ -1876,6 +1883,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
+@@ -1905,6 +1912,7 @@ public class CraftWorld extends CraftRegionAccessor implements World {
  
      @Override
      public void sendGameEvent(Entity sourceEntity, org.bukkit.GameEvent gameEvent, Vector position) {
@@ -362,10 +362,10 @@ index 562119e379938476206e71e4ab23ce85bbabb0ff..cc0e2cea105f0b96bdb82f89761fd965
      }
      // Paper end
 diff --git a/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java b/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
-index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496b7bd32e7 100644
+index dd8a127ce7cb97c7f6aab6b9077d8d0bc03431f2..fd7a8b5b7773bd80ad7fb7225a586ad456bfde07 100644
 --- a/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
 +++ b/src/main/java/org/bukkit/craftbukkit/block/CraftBlock.java
-@@ -81,6 +81,11 @@ public class CraftBlock implements Block {
+@@ -83,6 +83,11 @@ public class CraftBlock implements Block {
      }
  
      public net.minecraft.world.level.block.state.BlockState getBlockState() {
@@ -377,7 +377,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          return this.level.getBlockState(this.position);
      }
  
-@@ -152,6 +157,11 @@ public class CraftBlock implements Block {
+@@ -154,6 +159,11 @@ public class CraftBlock implements Block {
      }
  
      private void setData(final byte data, @net.minecraft.world.level.block.Block.UpdateFlags int flags) {
@@ -389,7 +389,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          this.level.setBlock(this.position, CraftMagicNumbers.getBlock(this.getType(), data), flags);
      }
  
-@@ -192,6 +202,11 @@ public class CraftBlock implements Block {
+@@ -194,6 +204,11 @@ public class CraftBlock implements Block {
      }
  
      public static boolean setBlockState(LevelAccessor level, BlockPos pos, net.minecraft.world.level.block.state.BlockState newState, boolean applyPhysics) {
@@ -401,7 +401,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          int updateFlags = net.minecraft.world.level.block.Block.UPDATE_CLIENTS;
          if (applyPhysics) {
              updateFlags |= net.minecraft.world.level.block.Block.UPDATE_NEIGHBORS;
-@@ -303,16 +318,31 @@ public class CraftBlock implements Block {
+@@ -305,16 +320,31 @@ public class CraftBlock implements Block {
  
      @Override
      public Biome getBiome() {
@@ -433,7 +433,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          this.getWorld().setBiome(this.getX(), this.getY(), this.getZ(), bio);
      }
  
-@@ -333,6 +363,11 @@ public class CraftBlock implements Block {
+@@ -335,6 +365,11 @@ public class CraftBlock implements Block {
  
      @Override
      public boolean isBlockIndirectlyPowered() {
@@ -445,7 +445,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          return this.level.getMinecraftWorld().hasNeighborSignal(this.position);
      }
  
-@@ -378,6 +413,11 @@ public class CraftBlock implements Block {
+@@ -380,6 +415,11 @@ public class CraftBlock implements Block {
  
      @Override
      public int getBlockPower(BlockFace face) {
@@ -457,7 +457,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          Preconditions.checkArgument(face != null, "face cannot be null");
  
          net.minecraft.world.level.Level level = this.level.getMinecraftWorld();
-@@ -474,6 +514,11 @@ public class CraftBlock implements Block {
+@@ -476,6 +516,11 @@ public class CraftBlock implements Block {
  
      @Override
      public boolean breakNaturally(ItemStack item, boolean triggerEffect, boolean dropExperience, boolean forceEffect) {
@@ -469,7 +469,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          // Order matters here, need to drop before setting to air so skulls can get their data
          BlockState state = this.getBlockState();
          net.minecraft.world.level.block.Block block = state.getBlock();
-@@ -512,6 +557,11 @@ public class CraftBlock implements Block {
+@@ -514,6 +559,11 @@ public class CraftBlock implements Block {
  
      @Override
      public boolean applyBoneMeal(BlockFace face) {
@@ -481,7 +481,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          Direction direction = blockFaceToNotch(face);
          Preconditions.checkArgument(direction != null, face + " is not a valid cartesian face");
  
-@@ -532,8 +582,8 @@ public class CraftBlock implements Block {
+@@ -534,8 +584,8 @@ public class CraftBlock implements Block {
              capturedBlockStates = new ArrayList<>(world.capturedBlockStates.values());
              world.capturedBlockStates.clear();
  
@@ -492,7 +492,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          }
  
          if (!capturedBlockStates.isEmpty()) {
-@@ -571,6 +621,11 @@ public class CraftBlock implements Block {
+@@ -573,6 +623,11 @@ public class CraftBlock implements Block {
  
      @Override
      public Collection<ItemStack> getDrops(ItemStack item, Entity entity) {
@@ -504,7 +504,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          BlockState state = this.getBlockState();
          net.minecraft.world.item.ItemStack nms = CraftItemStack.asNMSCopy(item);
  
-@@ -621,6 +676,11 @@ public class CraftBlock implements Block {
+@@ -623,6 +678,11 @@ public class CraftBlock implements Block {
  
      @Override
      public RayTraceResult rayTrace(Location start, Vector direction, double maxDistance, FluidCollisionMode fluidCollisionMode) {
@@ -516,7 +516,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          Preconditions.checkArgument(start != null, "Location start cannot be null");
          Preconditions.checkArgument(this.getWorld().equals(start.getWorld()), "Location start cannot be a different world");
          start.checkFinite();
-@@ -662,6 +722,11 @@ public class CraftBlock implements Block {
+@@ -664,6 +724,11 @@ public class CraftBlock implements Block {
  
      @Override
      public boolean canPlace(BlockData data) {
@@ -528,7 +528,7 @@ index 0ab39922e53ebeb044958f99b7f0f06391d78d31..44b21681c7a3d93f1c3287a90f6e8496
          Preconditions.checkArgument(data != null, "BlockData cannot be null");
  
          BlockState state = ((CraftBlockData) data).getState();
-@@ -700,12 +765,22 @@ public class CraftBlock implements Block {
+@@ -697,12 +762,22 @@ public class CraftBlock implements Block {
  
      @Override
      public void tick() {
@@ -566,10 +566,10 @@ index ec3343ecbe68b1c2a33f85edb3b527363affa9ba..c9a57666f17f1c3da6be124cd62ea251
          net.minecraft.world.item.ItemStack item = org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(tool);
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index b69fcc7b94a7f0e9055bd5b8731c9c532b725cf4..2cf56e338bf8f15965583ed69481b936319bdd38 100644
+index 5fee12009142db01565b1b3910391fe45a8ec7ca..3880961e5910d0ed117bf2d4d3d0b10a520a427e 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -941,7 +941,7 @@ public class CraftEventFactory {
+@@ -942,7 +942,7 @@ public class CraftEventFactory {
          return false;
      }
  
@@ -578,7 +578,7 @@ index b69fcc7b94a7f0e9055bd5b8731c9c532b725cf4..2cf56e338bf8f15965583ed69481b936
  
      public static boolean handleBlockSpreadEvent(LevelAccessor level, BlockPos source, BlockPos target, net.minecraft.world.level.block.state.BlockState state, @net.minecraft.world.level.block.Block.UpdateFlags int flags) {
          return handleBlockSpreadEvent(level, source, target, state, flags, false);
-@@ -957,7 +957,7 @@ public class CraftEventFactory {
+@@ -958,7 +958,7 @@ public class CraftEventFactory {
          CraftBlockState snapshot = CraftBlockStates.getBlockState(level, target);
          snapshot.setBlock(state);
  

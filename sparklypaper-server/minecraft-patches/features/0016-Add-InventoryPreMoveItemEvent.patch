@@ -5,7 +5,7 @@ Subject: [PATCH] Add InventoryPreMoveItemEvent
 
 
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 7937e1084262b083fe59a4d1011e41ffaef15072..73fd64a5830615b843efe5dcae52fed2be76f6d0 100644
+index a65d6725c28f7e57de342b5d0dde753e00bd290f..034e331deeff54f4063b4bd5ebb22d6df9a0e484 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -230,7 +230,15 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
@@ -34,7 +34,7 @@ index 7937e1084262b083fe59a4d1011e41ffaef15072..73fd64a5830615b843efe5dcae52fed2
 +        // SparklyPaper end
          ItemStack movedItem = origItemStack;
          final int originalItemCount = origItemStack.getCount();
-         final int movedItemCount = Math.min(level.spigotConfig.hopperAmount, originalItemCount);
+         final int movedItemCount = Math.min(level.paperConfig().hopper.amount, originalItemCount);
 @@ -438,6 +450,36 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
          return (disallowedSlots & (1L << slot)) != 0;
      }

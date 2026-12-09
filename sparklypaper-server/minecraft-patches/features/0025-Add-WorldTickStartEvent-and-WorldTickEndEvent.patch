@@ -5,10 +5,10 @@ Subject: [PATCH] Add WorldTickStartEvent and WorldTickEndEvent
 
 
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 04e24526bf039717b83d505f5aeb9dea61247603..2e481c71020a8ee6e9dd07de120b3c272714f243 100644
+index 1f06ebf656faa7d05031d328773a48e291ce493c..e2308ee423f911e1101d024c16ab2059db725e4d 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
-@@ -1817,11 +1817,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1823,11 +1823,15 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
                      try {
                          ca.spottedleaf.moonrise.common.util.TickThread.ServerLevelTickThread currentThread = (ca.spottedleaf.moonrise.common.util.TickThread.ServerLevelTickThread) Thread.currentThread();
  

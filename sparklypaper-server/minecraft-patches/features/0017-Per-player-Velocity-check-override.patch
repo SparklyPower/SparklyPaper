@@ -5,18 +5,18 @@ Subject: [PATCH] Per-player Velocity check override
 
 
 diff --git a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-index eea7dd596eb9ac75dee29d843d786493d44034f3..6e48f02c64a6873779f3816ee5d011193f250594 100644
+index aea174f624b80b8a6f9b9176204ade78d0138adc..3d127db680e66a5ce7bfaa26d0506ac1e4d99c9c 100644
 --- a/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerLoginPacketListenerImpl.java
-@@ -68,6 +68,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -74,6 +74,7 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
      public final boolean transferred; // Paper
      public boolean iKnowThisMayNotBeTheBestIdeaButPleaseDisableUsernameValidation = false; // Paper - username validation overriding
      private int velocityLoginMessageId = -1; // Paper - Add Velocity IP Forwarding Support
 +    private boolean bypassVelocityForwarding = false; // SparklyPaper - Per-player Velocity check override
      public java.util.@Nullable UUID requestedUuid; // Paper
      private final io.papermc.paper.connection.PaperPlayerLoginConnection paperLoginConnection; // Paper - Config API
- 
-@@ -178,12 +179,24 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+     private final OptionalInt requestedCompressionThreshold;
+@@ -197,12 +198,24 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
              } else {
                  // Paper start - Add Velocity IP Forwarding Support
                  if (io.papermc.paper.configuration.GlobalConfiguration.get().proxies.velocity.enabled) {
@@ -47,7 +47,7 @@ index eea7dd596eb9ac75dee29d843d786493d44034f3..6e48f02c64a6873779f3816ee5d01119
                  }
                  // Paper end - Add Velocity IP Forwarding Support
                  // Paper start - Virtual authenticator threads
-@@ -319,7 +332,9 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
+@@ -337,7 +350,9 @@ public class ServerLoginPacketListenerImpl implements ServerLoginPacketListener,
      // CraftBukkit start
      private GameProfile callPlayerPreLoginEvents(GameProfile gameprofile) throws Exception { // Paper - Add more fields to AsyncPlayerPreLoginEvent
          // Paper start - Add Velocity IP Forwarding Support

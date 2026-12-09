@@ -5,10 +5,10 @@ Subject: [PATCH] Add per-player chunk rate overrides
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
-index 45c927417d34ddd48c92116efd9b5777bfc52e35..dc5d9d4be4e4562ea5bd3f96a12bb10d301dd80c 100644
+index 213f0627885828f717431c5e8fb54c23e45d32ba..638e448bcc36ce0d4b5b1604a851aa66943484ac 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/player/RegionizedPlayerChunkLoader.java
-@@ -581,26 +581,26 @@ public final class RegionizedPlayerChunkLoader {
+@@ -575,26 +575,26 @@ public final class RegionizedPlayerChunkLoader {
          }
  
          private double getMaxChunkLoadRate() {
@@ -39,7 +39,7 @@ index 45c927417d34ddd48c92116efd9b5777bfc52e35..dc5d9d4be4e4562ea5bd3f96a12bb10d
              if (configLimit == 0L) {
                  // by default, only allow 1/5th of the chunks in the view distance to be concurrently active
                  configLimit = Math.max(5L, radiusChunks / 5L);
-@@ -614,7 +614,7 @@ public final class RegionizedPlayerChunkLoader {
+@@ -608,7 +608,7 @@ public final class RegionizedPlayerChunkLoader {
  
          private long getMaxChunkGenerates() {
              final long radiusChunks = (2L * this.lastLoadDistance + 1L) * (2L * this.lastLoadDistance + 1L);
@@ -49,10 +49,10 @@ index 45c927417d34ddd48c92116efd9b5777bfc52e35..dc5d9d4be4e4562ea5bd3f96a12bb10d
                  // by default, only allow 1/5th of the chunks in the view distance to be concurrently active
                  configLimit = Math.max(5L, radiusChunks / 5L);
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 1137be30f125cb79f05f3e5c104cdf8cca979ff1..4e3292ca91553e82068e37a514408c80cba9c317 100644
+index 4b60bc94e4e1fddac20c9d60b89e2005a920a24c..c98afb40ca2421f2042f0934b3863daec70daf9e 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -476,6 +476,13 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -480,6 +480,13 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          return this.viewDistanceHolder;
      }
      // Paper end - rewrite chunk system

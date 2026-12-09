@@ -5,7 +5,7 @@ Subject: [PATCH] SPARKLYPOWER Add custom blocks
 
 
 diff --git a/src/main/java/com/destroystokyo/paper/MaterialTags.java b/src/main/java/com/destroystokyo/paper/MaterialTags.java
-index cc1a85bb83685a1fbf3aa7fc4e3b75edf3ab2fd3..6cb2f91b8574e062fd7b9325dd22eba01daf5fad 100644
+index c14ceaf5fed0d9f328ce533cd2bb1c6c772c7303..3dc250c33d446dcdf401320c29f79d5c5ed1e5ae 100644
 --- a/src/main/java/com/destroystokyo/paper/MaterialTags.java
 +++ b/src/main/java/com/destroystokyo/paper/MaterialTags.java
 @@ -184,6 +184,7 @@ public class MaterialTags {
@@ -25,10 +25,10 @@ index cc1a85bb83685a1fbf3aa7fc4e3b75edf3ab2fd3..6cb2f91b8574e062fd7b9325dd22eba0
  
      /**
 diff --git a/src/main/java/org/bukkit/Material.java b/src/main/java/org/bukkit/Material.java
-index 08aa172138b386042e5d72d9f541265296e4bfc8..374764041276c6a1e7c801896931be7c445b184c 100644
+index ab21533fbf4ec43155b7b621140661fc501ede1a..da4c14bb9ce763d3b4d3c68c0910459c6419e5ac 100644
 --- a/src/main/java/org/bukkit/Material.java
 +++ b/src/main/java/org/bukkit/Material.java
-@@ -1966,6 +1966,17 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
+@@ -1996,6 +1996,17 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
      ZOMBIE_HEAD(-1, Skull.class),
      ZOMBIE_WALL_HEAD(-1, WallSkull.class),
      // End generate - Blocks
@@ -47,10 +47,10 @@ index 08aa172138b386042e5d72d9f541265296e4bfc8..374764041276c6a1e7c801896931be7c
      @Deprecated(since = "1.13", forRemoval = true)
      LEGACY_AIR(0),
 diff --git a/src/main/java/org/bukkit/block/BlockType.java b/src/main/java/org/bukkit/block/BlockType.java
-index f8cc6c85c52494d821bc5e4183807d9d219b7165..90f491cf19c59ca743a6f30fddfc93615a0668b4 100644
+index d60d9713feea443324bda67903c476c00a93e760..1f434f46c8b558288dd4c3caa8f598194c2befa0 100644
 --- a/src/main/java/org/bukkit/block/BlockType.java
 +++ b/src/main/java/org/bukkit/block/BlockType.java
-@@ -2768,6 +2768,17 @@ public interface BlockType extends Keyed, Translatable, net.kyori.adventure.tran
+@@ -2821,6 +2821,17 @@ public interface BlockType extends RegistryElement<BlockType>, Keyed, Translatab
      BlockType.Typed<WallSkull> ZOMBIE_WALL_HEAD = getBlockType("zombie_wall_head");
      // End generate - BlockType
      //</editor-fold>

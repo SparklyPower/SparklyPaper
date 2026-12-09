@@ -5,10 +5,10 @@ Subject: [PATCH] Track how much MSPT each world used
 
 
 diff --git a/src/main/java/io/papermc/paper/command/PaperMSPTCommand.java b/src/main/java/io/papermc/paper/command/PaperMSPTCommand.java
-index c4e9a5771f8015c75bbd16c04040607d8c7e5fbd..50a5ca4d26deafa91df9e1d93d387972b3d63f37 100644
+index ed04b7eab4704cb47291d69d2a608e8ed89a7340..80efb91b38f68295775a2e2da93f87d857a3e8e6 100644
 --- a/src/main/java/io/papermc/paper/command/PaperMSPTCommand.java
 +++ b/src/main/java/io/papermc/paper/command/PaperMSPTCommand.java
-@@ -76,6 +76,46 @@ public class PaperMSPTCommand {
+@@ -78,6 +78,46 @@ public class PaperMSPTCommand {
                  )
              )
          );
@@ -55,7 +55,7 @@ index c4e9a5771f8015c75bbd16c04040607d8c7e5fbd..50a5ca4d26deafa91df9e1d93d387972
          return Command.SINGLE_SUCCESS;
      }
  
-@@ -87,6 +127,23 @@ public class PaperMSPTCommand {
+@@ -89,6 +129,23 @@ public class PaperMSPTCommand {
          return Arrays.asList(getColor(avgD), getColor(minD), getColor(maxD));
      }
  

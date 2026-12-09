@@ -6,7 +6,7 @@ Subject: [PATCH] Helpful NMS packet changes
 Some nice changes to the packet internals to make packet sending and manipulation easier for us to avoid Reflection and JVM internals (ooo theUnsafe spooky) usage
 
 diff --git a/net/minecraft/network/protocol/game/ClientboundAddEntityPacket.java b/net/minecraft/network/protocol/game/ClientboundAddEntityPacket.java
-index 0ab4080c8e30d5ee14ce5fcbac64b0316ea6a949..3935c6db208caa5224727ac918f0998cfcdc3e7d 100644
+index cff05f64af7f425b77cbbd7680c5cc592faa798c..f413b5fb2d2b0f6e74bfc55272dac84bc089bef2 100644
 --- a/net/minecraft/network/protocol/game/ClientboundAddEntityPacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundAddEntityPacket.java
 @@ -20,7 +20,7 @@ public class ClientboundAddEntityPacket implements Packet<ClientGamePacketListen
@@ -18,7 +18,7 @@ index 0ab4080c8e30d5ee14ce5fcbac64b0316ea6a949..3935c6db208caa5224727ac918f0998c
      private final double x;
      private final double y;
      private final double z;
-@@ -172,6 +172,20 @@ public class ClientboundAddEntityPacket implements Packet<ClientGamePacketListen
+@@ -170,6 +170,20 @@ public class ClientboundAddEntityPacket implements Packet<ClientGamePacketListen
          return Mth.unpackDegrees(this.yHeadRot);
      }
  
@@ -40,10 +40,10 @@ index 0ab4080c8e30d5ee14ce5fcbac64b0316ea6a949..3935c6db208caa5224727ac918f0998c
          return this.data;
      }
 diff --git a/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java b/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java
-index 838b1e38ae2d84576014a00ac293867f75b943e3..d48438156cb9dd09f9fd9a27682023ec438a7caa 100644
+index 6524073b6cd83b47c0077cf29b8923b6dd74300a..3ff7f49b2bdd127d68aadacec7f2423003bb1b6f 100644
 --- a/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java
 +++ b/net/minecraft/network/protocol/game/ClientboundBlockUpdatePacket.java
-@@ -19,7 +19,7 @@ public class ClientboundBlockUpdatePacket implements Packet<ClientGamePacketList
+@@ -18,7 +18,7 @@ public class ClientboundBlockUpdatePacket implements Packet<ClientGamePacketList
          ClientboundBlockUpdatePacket::new
      );
      private final BlockPos pos;
@@ -53,7 +53,7 @@ index 838b1e38ae2d84576014a00ac293867f75b943e3..d48438156cb9dd09f9fd9a27682023ec
      public ClientboundBlockUpdatePacket(final BlockPos pos, final BlockState state) {
          this.pos = pos;
 diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
-index 06f0088b4bdbd86c5942d523889386a81764a240..2153e70a8ee42151965d6677674c3ed3cf5fec2a 100644
+index a7eddce16fa0984db0ac98ef17b856ee2bfae7dc..1a50692d61a5f749c1372a6d419b5c9444882be7 100644
 --- a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
 +++ b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
 @@ -39,7 +39,7 @@ public class ClientboundLevelChunkPacketData {
@@ -118,7 +118,7 @@ index 095b6de365471a82d5ebdc9ba4a6bd8c3ff437aa..93d25d2760a95f9ba28c4ddb13143bae
          output.writeVarInt(this.cameraId);
      }
 diff --git a/net/minecraft/world/entity/Display.java b/net/minecraft/world/entity/Display.java
-index 3aa01e7bbf4314b4ac5b3258f545b50f3dd7929c..756418fa5ae870680c1b4e5c6f463d6f2f57af9f 100644
+index 2e31948b066053638fe1269550557d43bf53535f..da46355097253c0129a4b21e679bf4d41518b8ff 100644
 --- a/net/minecraft/world/entity/Display.java
 +++ b/net/minecraft/world/entity/Display.java
 @@ -677,7 +677,7 @@ public abstract class Display extends Entity {

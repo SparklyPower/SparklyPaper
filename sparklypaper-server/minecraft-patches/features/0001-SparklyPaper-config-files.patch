@@ -5,13 +5,13 @@ Subject: [PATCH] SparklyPaper config files
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 68675926ee85f738b3693a76fc29b80b80c717ed..c6255f79f369c8618282307db5ae0c9c7a49fce9 100644
+index cf8c0249b89147d49f887b0659ec2229b66fe1c4..118be20bde32e717177b98bd2c78757a991fb281 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -234,6 +234,15 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
-         org.spigotmc.SpigotConfig.init((java.io.File) this.options.valueOf("spigot-settings"));
-         org.spigotmc.SpigotConfig.registerCommands();
-         // Spigot end
+@@ -233,6 +233,15 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+             this.setLocalIp(properties.serverIp);
+         }
+ 
 +        // SparklyPaper start - config files
 +        try {
 +            net.sparklypower.sparklypaper.configs.SparklyPaperConfigUtils.INSTANCE.init((java.io.File) options.valueOf("sparklypaper-settings"));
@@ -21,14 +21,14 @@ index 68675926ee85f738b3693a76fc29b80b80c717ed..c6255f79f369c8618282307db5ae0c9c
 +        }
 +        net.sparklypower.sparklypaper.SparklyPaperCommands.INSTANCE.registerCommands(this);
 +        // SparklyPaper end
-         // Paper start - initialize global and world-defaults configuration
-         this.paperConfigurations.initializeGlobalConfiguration(this.registryAccess());
+         // Paper start - initialize global and world-defaults configuration; has to be before CraftServer
+         this.paperConfigurations.initializeGlobalConfiguration(this);
          this.paperConfigurations.initializeWorldDefaultsConfiguration(this.registryAccess());
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index c14996f1d8a9ed77a845a464c1789bab0715741b..d49c024c024ba4ce8f0287b4bbccc80e1b319805 100644
+index a025afc68c447d114774b3b50625863f23532d0a..3a76ffbea60f37d166448164baa421ff539e03ac 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
-@@ -145,6 +145,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -142,6 +142,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      // CraftBukkit start
      public final io.papermc.paper.antixray.ChunkPacketBlockController chunkPacketBlockController; // Paper - Anti-Xray
@@ -36,10 +36,10 @@ index c14996f1d8a9ed77a845a464c1789bab0715741b..d49c024c024ba4ce8f0287b4bbccc80e
      private final CraftWorld world;
      public org.bukkit.generator.@Nullable ChunkGenerator generator;
  
-@@ -851,6 +852,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -840,6 +841,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+         // Paper end - getblock optimisations - cache world height/sections
          final org.bukkit.NamespacedKey worldKey = CraftNamespacedKey.fromMinecraft(dimension.identifier()); // Paper
-         this.spigotConfig = new org.spigotmc.SpigotWorldConfig(bukkitName, worldKey); // Spigot
-         this.paperConfig = paperWorldConfigCreator.apply(this.spigotConfig); // Paper - create paper world config
+         this.paperConfig = paperWorldConfigCreator.get(); // Paper - create per world config
 +        this.sparklyPaperConfig = net.sparklypower.sparklypaper.configs.SparklyPaperConfigUtils.INSTANCE.getWorldSettings(((net.minecraft.world.level.storage.ServerLevelData) levelData).getLevelName()); // SparklyPaper - config files
          this.generator = generator;
          this.world = new CraftWorld((ServerLevel) this, worldKey, biomeProvider, environment);

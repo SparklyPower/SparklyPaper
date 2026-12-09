@@ -31,7 +31,7 @@
      gitFilePatches = false
  
 @@ -28,10 +_,6 @@
-     }
+     //}
  }
  
 -paperCheckstyle {

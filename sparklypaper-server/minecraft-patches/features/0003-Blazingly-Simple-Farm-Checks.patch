@@ -5,7 +5,7 @@ Subject: [PATCH] Blazingly Simple Farm Checks
 
 
 diff --git a/net/minecraft/world/level/block/CropBlock.java b/net/minecraft/world/level/block/CropBlock.java
-index f7d3cfe3439d63665c2050b3e95b39a947a7fb2e..d2b36849ae876733107c6ecdf671fcd1a5ccd9d7 100644
+index 9038d1725c233f2180e89a5aa69ec341e3b49ccc..9bee3a9cb1de62d454fcc4de34559d72ea562b88 100644
 --- a/net/minecraft/world/level/block/CropBlock.java
 +++ b/net/minecraft/world/level/block/CropBlock.java
 @@ -73,6 +73,57 @@ public class CropBlock extends VegetationBlock implements BonemealableBlock {
@@ -36,17 +36,17 @@ index f7d3cfe3439d63665c2050b3e95b39a947a7fb2e..d2b36849ae876733107c6ecdf671fcd1
 +                    // Spigot start
 +                    int modifier;
 +                    if (this == Blocks.BEETROOTS) {
-+                        modifier = level.spigotConfig.beetrootModifier;
++                        modifier = level.paperConfig().growthModifiers.beetroot;
 +                    } else if (this == Blocks.CARROTS) {
-+                        modifier = level.spigotConfig.carrotModifier;
++                        modifier = level.paperConfig().growthModifiers.carrot;
 +                    } else if (this == Blocks.POTATOES) {
-+                        modifier = level.spigotConfig.potatoModifier;
++                        modifier = level.paperConfig().growthModifiers.potato;
 +                        // Paper start
 +                    } else if (this == Blocks.TORCHFLOWER_CROP) {
-+                        modifier = level.spigotConfig.torchFlowerModifier;
++                        modifier = level.paperConfig().growthModifiers.torchFlower;
 +                        // Paper end
 +                    } else {
-+                        modifier = level.spigotConfig.wheatModifier;
++                        modifier = level.paperConfig().growthModifiers.wheat;
 +                    }
 +
 +                    if (random.nextFloat() < (modifier / (100.0f * (Math.floor((25.0F / f) + 1))))) { // Spigot - SPIGOT-7159: Better modifier resolution
@@ -109,7 +109,7 @@ index 5437f62ff44d3aa59bfa671dc5aaed14a646a7bc..148ad8d5824cb6115744384f3aa73329
          int xOff = pos.getX();
          int yOff = pos.getY();
 diff --git a/net/minecraft/world/level/block/StemBlock.java b/net/minecraft/world/level/block/StemBlock.java
-index 45596c309bd6200794fb578e937e2331b7c30a16..6167643eca169d35e44b6ad6a2ce27c9ca635abc 100644
+index 21be426315dfbd7cd1c682d8fa1a9408072a46ee..7be81fa7a40dc3da52377e17c30459c663882cee 100644
 --- a/net/minecraft/world/level/block/StemBlock.java
 +++ b/net/minecraft/world/level/block/StemBlock.java
 @@ -64,6 +64,56 @@ public class StemBlock extends VegetationBlock implements BonemealableBlock {
@@ -132,7 +132,7 @@ index 45596c309bd6200794fb578e937e2331b7c30a16..6167643eca169d35e44b6ad6a2ce27c9
 +                    }
 +                }
 +
-+                if (random.nextFloat() < ((this == Blocks.PUMPKIN_STEM ? level.spigotConfig.pumpkinModifier : level.spigotConfig.melonModifier) / (100.0f * (Math.floor((25.0F / f) + 1))))) { // Spigot - SPIGOT-7159: Better modifier resolution
++                if (random.nextFloat() < ((this == Blocks.PUMPKIN_STEM ? level.paperConfig().growthModifiers.pumpkin : level.paperConfig().growthModifiers.melon) / (100.0f * (Math.floor((25.0F / f) + 1))))) { // Spigot - SPIGOT-7159: Better modifier resolution
 +                    int i = (Integer) state.getValue(StemBlock.AGE);
 +
 +                    if (i < 7) {
@@ -167,7 +167,7 @@ index 45596c309bd6200794fb578e937e2331b7c30a16..6167643eca169d35e44b6ad6a2ce27c9
 +                }
 +            } else {
              float growthSpeed = CropBlock.getGrowthSpeed(this, level, pos);
-             if (random.nextFloat() < ((this == Blocks.PUMPKIN_STEM ? level.spigotConfig.pumpkinModifier : level.spigotConfig.melonModifier) / (100.0F * (Math.floor((25.0F / growthSpeed) + 1))))) { // Spigot - SPIGOT-7159: Better modifier resolution
+             if (random.nextFloat() < ((this == Blocks.PUMPKIN_STEM ? level.paperConfig().growthModifiers.pumpkin : level.paperConfig().growthModifiers.melon) / (100.0F * (Math.floor((25.0F / growthSpeed) + 1))))) { // Spigot - SPIGOT-7159: Better modifier resolution
                  int age = state.getValue(AGE);
 @@ -90,6 +140,8 @@ public class StemBlock extends VegetationBlock implements BonemealableBlock {
                  }

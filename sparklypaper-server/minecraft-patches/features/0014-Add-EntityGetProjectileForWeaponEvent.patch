@@ -5,10 +5,10 @@ Subject: [PATCH] Add EntityGetProjectileForWeaponEvent
 
 
 diff --git a/net/minecraft/world/entity/monster/Monster.java b/net/minecraft/world/entity/monster/Monster.java
-index de58564416d985fab7b946fbf9e867e89bb14163..787ccd659083a8d8b9df6187405f0bbc5a902dd7 100644
+index c7730b1ba396fa8bc9b25f6c665e1b3c38259baa..41a7a1f6650e1d2812915e9e7b19b3ee65b32625 100644
 --- a/net/minecraft/world/entity/monster/Monster.java
 +++ b/net/minecraft/world/entity/monster/Monster.java
-@@ -144,6 +144,12 @@ public abstract class Monster extends PathfinderMob implements Enemy {
+@@ -167,6 +167,12 @@ public abstract class Monster extends PathfinderMob implements Enemy {
      @Override
      public ItemStack getProjectile(final ItemStack heldWeapon) {
          if (heldWeapon.getItem() instanceof ProjectileWeaponItem) {
@@ -22,10 +22,10 @@ index de58564416d985fab7b946fbf9e867e89bb14163..787ccd659083a8d8b9df6187405f0bbc
              ItemStack heldProjectile = ProjectileWeaponItem.getHeldProjectile(this, supportedProjectiles);
              return heldProjectile.isEmpty() ? new ItemStack(Items.ARROW) : heldProjectile;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 61609199068ac89ee4fcb9890fa75c720b6c0408..e2a4263091f90f13ef6c0ea61016611cfe07bf1b 100644
+index 00075e6e2efaebfb92c3a734c460bdc26af72aad..1ef902839319f208c0ad99b97ac55596970f5cf3 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2093,6 +2093,12 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2125,6 +2125,12 @@ public abstract class Player extends Avatar implements ContainerUser {
              return ItemStack.EMPTY;
          }
  

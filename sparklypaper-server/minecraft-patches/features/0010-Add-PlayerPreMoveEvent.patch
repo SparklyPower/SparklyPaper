@@ -5,10 +5,10 @@ Subject: [PATCH] Add PlayerPreMoveEvent
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index dc9dd21791a703ad4ea036da233fa3c42ad7d0c7..9016f3d5aabb0e641269b1b2216a0e2fee5a7c1f 100644
+index 12d978d273c17db81cf8ee75710d89b7316f3f5c..950ef2d966209afbeffe02212cbeec92542188ab 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1540,8 +1540,8 @@ public class ServerGamePacketListenerImpl
+@@ -1542,8 +1542,8 @@ public class ServerGamePacketListenerImpl
          final double requestedZ,
          final float requestedYRot,
          final float requestedXRot,
@@ -28,9 +28,9 @@ index dc9dd21791a703ad4ea036da233fa3c42ad7d0c7..9016f3d5aabb0e641269b1b2216a0e2f
                  if (this.player.onGround() && !isOnGround && movedUpwards) {
                      // Paper start - Add PlayerJumpEvent
                      org.bukkit.entity.Player player = this.getCraftPlayer();
-@@ -1666,6 +1666,22 @@ public class ServerGamePacketListenerImpl
-                 }
+@@ -1662,6 +1662,22 @@ public class ServerGamePacketListenerImpl
  
+                 boolean playerStandsOnSomething = this.player.verticalCollisionBelow;
                  this.player.move(MoverType.PLAYER, new Vec3(xDist, yDist, zDist));
 +                // SparklyPaper start - Add PlayerPreMoveEvent event
 +                if (net.sparklypower.sparklypaper.event.player.PlayerPreMoveEvent.getHandlerList().getRegisteredListeners().length != 0) {

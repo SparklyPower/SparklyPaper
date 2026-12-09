@@ -5,23 +5,23 @@ Subject: [PATCH] Per-player statistic tracking opt-out
 
 
 diff --git a/net/minecraft/stats/ServerStatsCounter.java b/net/minecraft/stats/ServerStatsCounter.java
-index f5beb001b938072e78c0ead7e0ad0499784ed1cf..abe0c63e40bb8ffdb2ef12b4d2367001f2d0290b 100644
+index b4bd2e3bbbcafcfdd4a7f3633910a4192f7b07ff..91c18ad6ed68f611158f3704437bd93577ce9643 100644
 --- a/net/minecraft/stats/ServerStatsCounter.java
 +++ b/net/minecraft/stats/ServerStatsCounter.java
 @@ -51,6 +51,9 @@ public class ServerStatsCounter extends StatsCounter {
          }, map -> map.entrySet().stream().collect(Collectors.groupingBy(entry -> entry.getKey().getType(), Util.toMap())));
      private final Path file;
-     private final Set<Stat<?>> dirty = Sets.newHashSet();
+     private final Set<Stat<?>> dirty = new HashSet<>();
 +    // SparklyPaper start - per-player statistic tracking opt-out
 +    private final java.util.Set<org.bukkit.Statistic> untrackedStatistics = java.util.concurrent.ConcurrentHashMap.newKeySet();
 +    // SparklyPaper end - per-player statistic tracking opt-out
  
      private static <T> Codec<Map<Stat<?>, Integer>> createTypedStatsCodec(final StatType<T> type) {
          Codec<T> valueCodec = type.getRegistry().byNameCodec();
-@@ -105,10 +108,32 @@ public class ServerStatsCounter extends StatsCounter {
+@@ -104,10 +107,32 @@ public class ServerStatsCounter extends StatsCounter {
      public void setValue(final Player player, final Stat<?> stat, final int count) {
-         if (org.spigotmc.SpigotConfig.disableStatSaving) return; // Spigot
-         if (stat.getType() == Stats.CUSTOM && stat.getValue() instanceof final net.minecraft.resources.Identifier key && org.spigotmc.SpigotConfig.forcedStats.get(key) != null) return; // Paper - disable saving forced stats
+         if (io.papermc.paper.configuration.GlobalConfiguration.get().stats.disableSaving) return; // Spigot
+         if (stat.getType() == Stats.CUSTOM && stat.getValue() instanceof final net.minecraft.resources.Identifier key && io.papermc.paper.configuration.GlobalConfiguration.get().stats.forcedCustomStatValues.containsKey(BuiltInRegistries.CUSTOM_STAT.wrapAsHolder(key))) return; // Paper - disable saving forced stats
 +        // SparklyPaper start - per-player statistic tracking opt-out
 +        if (!this.untrackedStatistics.isEmpty()) {
 +            final org.bukkit.Statistic bukkitStat = org.bukkit.craftbukkit.CraftStatistic.getBukkitStatistic(stat);
@@ -48,6 +48,6 @@ index f5beb001b938072e78c0ead7e0ad0499784ed1cf..abe0c63e40bb8ffdb2ef12b4d2367001
 +    }
 +    // SparklyPaper end - per-player statistic tracking opt-out
 +
-     private Set<Stat<?>> getDirty() {
-         Set<Stat<?>> result = Sets.newHashSet(this.dirty);
-         this.dirty.clear();
+     public void parse(final DataFixer fixerUpper, final JsonElement element) {
+         Dynamic<JsonElement> data = new Dynamic<>(JsonOps.INSTANCE, element);
+         data = DataFixTypes.STATS.updateToCurrentVersion(fixerUpper, data, NbtUtils.getDataVersion(data, 1343));

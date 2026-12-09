@@ -5,22 +5,22 @@ Subject: [PATCH] Add per-entity tracking range overrides
 
 
 diff --git a/net/minecraft/server/level/ChunkMap.java b/net/minecraft/server/level/ChunkMap.java
-index fd0b9f20fbdd523d51550fd6009b5011e6e7e6e6..e5ed420ceb476dcc357c2ee8ffd2279e459613a1 100644
+index b984a98e9dec69cd7e80fdab67cc211e6b2c8e21..fa8638a10fd0baac04eca56d953d689fcdbcb2a1 100644
 --- a/net/minecraft/server/level/ChunkMap.java
 +++ b/net/minecraft/server/level/ChunkMap.java
-@@ -994,6 +994,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
+@@ -982,6 +982,7 @@ public class ChunkMap extends SimpleRegionStorage implements ChunkHolder.PlayerP
              EntityType<?> type = entity.getType();
              int range = type.clientTrackingRange() * 16;
              range = org.spigotmc.TrackingRange.getEntityTrackingRange(entity, range); // Spigot
 +            if (entity.trackingRangeOverride != -1) range = entity.trackingRangeOverride; // SparklyPaper - per-entity tracking range override
              if (range != 0) {
                  if (this.entityMap.containsKey(entity.getId())) {
-                     throw (IllegalStateException)Util.pauseInIde(new IllegalStateException("Entity is already tracked!"));
+                     throw (IllegalStateException)DevUtil.pauseInIde(new IllegalStateException("Entity is already tracked!"));
 diff --git a/net/minecraft/world/entity/Entity.java b/net/minecraft/world/entity/Entity.java
-index 267be9e775b8bb8c816c79fb4357a3ef23317b40..d4afbb735ac8063c7e622c193a62639fa8a0cc77 100644
+index 8c1ab6bb8b03ecba4ee26544e583fd391e0c5731..2ad2e747b306e9aabb307bf5d795e2a6e85b5a13 100644
 --- a/net/minecraft/world/entity/Entity.java
 +++ b/net/minecraft/world/entity/Entity.java
-@@ -388,6 +388,7 @@ public abstract class Entity
+@@ -383,6 +383,7 @@ public abstract class Entity
      private final int despawnTime; // Paper - entity despawn time limit
      public int totalEntityAge; // Paper - age-like counter for all entities
      public final io.papermc.paper.entity.activation.ActivationType activationType = io.papermc.paper.entity.activation.ActivationType.activationTypeFor(this); // Paper - EAR 2/tracking ranges
