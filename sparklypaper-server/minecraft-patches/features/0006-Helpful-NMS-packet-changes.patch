@@ -65,6 +65,49 @@ index 06f0088b4bdbd86c5942d523889386a81764a240..2153e70a8ee42151965d6677674c3ed3
      private final List<ClientboundLevelChunkPacketData.BlockEntityInfo> blockEntitiesData;
      // Paper start - Handle oversized block entities in chunks
      private final java.util.List<net.minecraft.network.protocol.Packet<?>> extraPackets = new java.util.ArrayList<>();
+diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
+index 1b83d541378c98e3517904973e3ea4e33098a914..a73fadb96aa164aa82efa66d4678aac9a7706d4e 100644
+--- a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
+@@ -51,13 +51,28 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
+         final @Nullable BitSet skyChangedLightSectionFilter,
+         final @Nullable BitSet blockChangedLightSectionFilter,
+         final boolean modifyBlocks
++    ) {
++        // Paper end - Anti-Xray
++        // SparklyPaper start - Helpful NMS packet changes
++        ChunkPos chunkPos = levelChunk.getPos();
++        this(levelChunk, lightEngine, skyChangedLightSectionFilter, blockChangedLightSectionFilter, true, chunkPos.x(), chunkPos.z());
++        // Paper end - Anti-Xray - Modify blocks
++    }
++    public ClientboundLevelChunkWithLightPacket(
++        final LevelChunk levelChunk,
++        final LevelLightEngine lightEngine,
++        final @Nullable BitSet skyChangedLightSectionFilter,
++        final @Nullable BitSet blockChangedLightSectionFilter,
++        final boolean modifyBlocks,
++        final int x,
++        final int z
+     ) {
+         // Paper end - Anti-Xray
+         ChunkPos chunkPos = levelChunk.getPos();
+         io.papermc.paper.antixray.ChunkPacketInfo<net.minecraft.world.level.block.state.BlockState> chunkPacketInfo = modifyBlocks ? levelChunk.getLevel().chunkPacketBlockController.getChunkPacketInfo(levelChunk) : null; // Paper - Anti-Xray
+         this(
+-            chunkPos.x(),
+-            chunkPos.z(),
++            x,
++            z,
+             new ClientboundLevelChunkPacketData(levelChunk, chunkPacketInfo), // Paper - Anti-Xray
+             new ClientboundLightUpdatePacketData(chunkPos, lightEngine, skyChangedLightSectionFilter, blockChangedLightSectionFilter)
+         );
+@@ -69,6 +84,7 @@ public record ClientboundLevelChunkWithLightPacket(int x, int z, ClientboundLeve
+         levelChunk.getLevel().chunkPacketBlockController.modifyBlocks(this, chunkPacketInfo);
+         // Paper end - Anti-Xray - Modify blocks
+     }
++    // SparklyPaper end
+ 
+     @Override
+     public PacketType<ClientboundLevelChunkWithLightPacket> type() {
 diff --git a/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java b/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java
 index f324a42371a143bcfe922d980786ee7365bd575a..51f5d08ec0edecc9c372e94f9891e3434a067f76 100644
 --- a/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java
@@ -117,6 +160,24 @@ index 095b6de365471a82d5ebdc9ba4a6bd8c3ff437aa..93d25d2760a95f9ba28c4ddb13143bae
      private void write(final FriendlyByteBuf output) {
          output.writeVarInt(this.cameraId);
      }
+diff --git a/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java b/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
+index d629aa47eb3f9260fdd78bada8b3249596124109..bbcf738fa225217082b3ab79194f95f77f396bcd 100644
+--- a/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
++++ b/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
+@@ -24,6 +24,13 @@ public class ClientboundSetPassengersPacket implements Packet<ClientGamePacketLi
+         }
+     }
+ 
++    // SparklyPaper start - Helpful NMS packet changes
++    public ClientboundSetPassengersPacket(final int vehicle, final int[] passengers) {
++        this.vehicle = vehicle;
++        this.passengers = passengers;
++    }
++    // SparklyPaper end
++
+     private ClientboundSetPassengersPacket(final FriendlyByteBuf input) {
+         this.vehicle = input.readVarInt();
+         this.passengers = input.readVarIntArray();
 diff --git a/net/minecraft/world/entity/Display.java b/net/minecraft/world/entity/Display.java
 index 3aa01e7bbf4314b4ac5b3258f545b50f3dd7929c..756418fa5ae870680c1b4e5c6f463d6f2f57af9f 100644
 --- a/net/minecraft/world/entity/Display.java
