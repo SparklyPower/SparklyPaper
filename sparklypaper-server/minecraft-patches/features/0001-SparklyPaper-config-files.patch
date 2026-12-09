@@ -5,10 +5,10 @@ Subject: [PATCH] SparklyPaper config files
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index cf8c0249b89147d49f887b0659ec2229b66fe1c4..118be20bde32e717177b98bd2c78757a991fb281 100644
+index cf8c0249b89147d49f887b0659ec2229b66fe1c4..00016bcc766f32359097bc3fe7ebfc4d1d8eb3b1 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -233,6 +233,15 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -233,6 +233,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              this.setLocalIp(properties.serverIp);
          }
  
@@ -19,11 +19,18 @@ index cf8c0249b89147d49f887b0659ec2229b66fe1c4..118be20bde32e717177b98bd2c78757a
 +            DedicatedServer.LOGGER.error("Unable to load server configuration", e);
 +            return false;
 +        }
-+        net.sparklypower.sparklypaper.SparklyPaperCommands.INSTANCE.registerCommands(this);
 +        // SparklyPaper end
          // Paper start - initialize global and world-defaults configuration; has to be before CraftServer
          this.paperConfigurations.initializeGlobalConfiguration(this);
          this.paperConfigurations.initializeWorldDefaultsConfiguration(this.registryAccess());
+@@ -250,6 +258,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+         org.spigotmc.WatchdogThread.doStart(io.papermc.paper.configuration.GlobalConfiguration.get().watchdog.timeoutSeconds, io.papermc.paper.configuration.GlobalConfiguration.get().watchdog.restartOnCrash); // Paper - start watchdog thread
+         consoleThread.start(); // Paper - Enhance console tab completions for brigadier commands; start console thread after MinecraftServer.console & PaperConfig are initialized
+         io.papermc.paper.command.PaperCommands.registerCommands(this); // Paper - setup /paper command
++        net.sparklypower.sparklypaper.SparklyPaperCommands.INSTANCE.registerCommands(this); // SparklyPaper - config files
+         this.server.spark.registerCommandBeforePlugins(this.server); // Paper - spark
+         com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
+         com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
 index a025afc68c447d114774b3b50625863f23532d0a..3a76ffbea60f37d166448164baa421ff539e03ac 100644
 --- a/net/minecraft/world/level/Level.java

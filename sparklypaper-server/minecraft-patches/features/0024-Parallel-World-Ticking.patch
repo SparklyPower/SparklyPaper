@@ -168,12 +168,12 @@ index 7d594ba4d743b6d6712c135f5cba1880dc86ae0e..1f06ebf656faa7d05031d328773a48e2
      }
      // CraftBukkit end
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 118be20bde32e717177b98bd2c78757a991fb281..dcbc47cd8c90d18a7295e087adf61859e9c6e736 100644
+index 00016bcc766f32359097bc3fe7ebfc4d1d8eb3b1..2691c1c1bce38fbbf51b41000f40abb1591b65df 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -242,6 +242,10 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -241,6 +241,10 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+             return false;
          }
-         net.sparklypower.sparklypaper.SparklyPaperCommands.INSTANCE.registerCommands(this);
          // SparklyPaper end
 +        // SparklyPaper start - parallel world ticking start
 +        serverLevelTickingSemaphore = new java.util.concurrent.Semaphore(net.sparklypower.sparklypaper.configs.SparklyPaperConfigUtils.INSTANCE.getConfig().getParallelWorldTicking().getThreads());
