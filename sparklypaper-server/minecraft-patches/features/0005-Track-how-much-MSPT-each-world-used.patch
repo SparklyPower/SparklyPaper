@@ -25,10 +25,10 @@ index f313fcd002b6cc47a2397bf65a8ce1dfee2c41ec..17350c1306bddca39dad7ee780b3ffcf
                  CrashReport report = CrashReport.forThrowable(t, "Exception ticking world");
                  level.fillReportDetails(report);
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index 05bb47c0f62c241210dd3d7aa28b1cf4384c108d..e37b79232ff64e9d59897e160b1c020d574a2fbd 100644
+index 032af705f18c72daa94d6b9afd6bce991d0aa090..96ff3e5ea953751454077364e652586d7e4eb999 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
-@@ -609,6 +609,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -611,6 +611,12 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
      // Paper end - chunk tick iteration
  

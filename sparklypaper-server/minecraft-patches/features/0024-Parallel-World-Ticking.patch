@@ -196,7 +196,7 @@ index ef53d4d17222a882dd3d33575096c864a0a00a06..2ddbeab8eb33cf0f8b0ff93387643a78
              }
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3204270ad 100644
+index 96ff3e5ea953751454077364e652586d7e4eb999..c65c2491f093b4e5a7e7f2b0d4a7109b5d2c873f 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -197,7 +197,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -219,7 +219,7 @@ index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3
  
      // CraftBukkit start
      private final ResourceKey<LevelStem> typeKey;
-@@ -750,6 +752,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -752,6 +754,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          this.chunkDataController = new ca.spottedleaf.moonrise.patches.chunk_system.io.datacontroller.ChunkDataController((ServerLevel)(Object)this, this.chunkTaskScheduler);
          // Paper end - rewrite chunk system
          this.getCraftServer().addWorld(this.getWorld()); // CraftBukkit
@@ -227,7 +227,7 @@ index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3
      }
  
      // Paper start
-@@ -1370,7 +1373,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1372,7 +1375,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          }
          // Paper start - rewrite chunk system
          if ((++this.tickedBlocksOrFluids & 7L) != 0L) {
@@ -236,7 +236,7 @@ index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3
          }
          // Paper end - rewrite chunk system
  
-@@ -1383,7 +1386,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1385,7 +1388,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
          }
          // Paper start - rewrite chunk system
          if ((++this.tickedBlocksOrFluids & 7L) != 0L) {
@@ -245,7 +245,7 @@ index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3
          }
          // Paper end - rewrite chunk system
  
-@@ -1630,6 +1633,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1632,6 +1635,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
      }
  
      private void addPlayer(final ServerPlayer player) {
@@ -253,7 +253,7 @@ index e37b79232ff64e9d59897e160b1c020d574a2fbd..14164f92a19e3c3e667bcb7e3c63b6d3
          Entity existing = this.getEntity(player.getUUID());
          if (existing != null) {
              LOGGER.warn("Force-added player with duplicate UUID {}", player.getUUID());
-@@ -1642,7 +1646,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
+@@ -1644,7 +1648,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
  
      // CraftBukkit start
      private boolean addEntity(final Entity entity, final org.bukkit.event.entity.CreatureSpawnEvent.@Nullable SpawnReason spawnReason) {
@@ -324,7 +324,7 @@ index 7dbfeb04ddf58c5336b33b0a16f966165e2792b5..581c77bd2b8bccb45759db2a768112f6
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 62f57eb254321902692550d0a86c24292ef9e87d..ad17cef8594ea5f0bf5b41164618a45f012a64fa 100644
+index bc811d27938f08384066e7eb14015d7594dda552..b8d8d4bca2d72fc8692137fe666774ea81650a4f 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
