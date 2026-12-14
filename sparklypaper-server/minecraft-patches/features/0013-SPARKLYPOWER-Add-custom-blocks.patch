@@ -5,10 +5,10 @@ Subject: [PATCH] SPARKLYPOWER Add custom blocks
 
 
 diff --git a/net/minecraft/references/BlockItemIds.java b/net/minecraft/references/BlockItemIds.java
-index 7be68d29e9618d1fd497b9c5ba3903e60e16a0a9..e800b2172aa1b0f9244c4d43dd9520e91a54e4b2 100644
+index 7be68d29e9618d1fd497b9c5ba3903e60e16a0a9..93cfdfc14437660aefce9c00ac036923a56dab9d 100644
 --- a/net/minecraft/references/BlockItemIds.java
 +++ b/net/minecraft/references/BlockItemIds.java
-@@ -840,4 +840,14 @@ public class BlockItemIds {
+@@ -840,4 +840,15 @@ public class BlockItemIds {
      private static WeatheringCopperCollection<BlockItemId> createSimpleCopper(final String baseName) {
          return WeatheringCopperCollection.prefixWithState(WeatheringCopperCollection.create(baseName)).map(BlockItemId::create);
      }
@@ -22,12 +22,13 @@ index 7be68d29e9618d1fd497b9c5ba3903e60e16a0a9..e800b2172aa1b0f9244c4d43dd9520e9
 +    public static final BlockItemId SPARKLYPOWER_ASPHALT_PLAYER = BlockItemId.create("sparklypower_asphalt_player");
 +    public static final BlockItemId SPARKLYPOWER_ASPHALT_PLAYER_SLAB = BlockItemId.create("sparklypower_asphalt_player_slab");
 +    public static final BlockItemId SPARKLYPOWER_ENDER_HOPPER = BlockItemId.create("sparklypower_ender_hopper");
++    public static final BlockItemId SPARKLYPOWER_TRAMPOLINE = BlockItemId.create("sparklypower_trampoline");
  }
 diff --git a/net/minecraft/world/level/block/Blocks.java b/net/minecraft/world/level/block/Blocks.java
-index d52e16f9d785983901fc423cad7135e086ac249c..d53b3bd7a5033d6bac8acbe99cc4443d0280dcb4 100644
+index d52e16f9d785983901fc423cad7135e086ac249c..33b91faf176998db14a87ae9c9d760027149f930 100644
 --- a/net/minecraft/world/level/block/Blocks.java
 +++ b/net/minecraft/world/level/block/Blocks.java
-@@ -5732,6 +5732,57 @@ public class Blocks {
+@@ -5732,6 +5732,62 @@ public class Blocks {
              .sound(BlockSoundSets.SWEET_BERRY_BUSH)
              .pushReaction(PushReaction.POPPED)
      );
@@ -80,6 +81,11 @@ index d52e16f9d785983901fc423cad7135e086ac249c..d53b3bd7a5033d6bac8acbe99cc4443d
 +        BlockItemIds.SPARKLYPOWER_ENDER_HOPPER,
 +        HopperBlock::new,
 +        BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops().strength(3.0F, 4.8F).sound(BlockSoundSets.METAL).noOcclusion()
++    );
++    public static final Block SPARKLYPOWER_TRAMPOLINE = register(
++        BlockItemIds.SPARKLYPOWER_TRAMPOLINE,
++        Block::new,
++        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.5F).sound(BlockSoundSets.GRASS)
 +    );
 +    // SparklyPaper end
  
