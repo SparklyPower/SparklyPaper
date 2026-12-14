@@ -6,10 +6,10 @@ Subject: [PATCH] Add CraftItemRecipeEvent
 Used when a player OR a crafter block crafts an item, as an alternative to PrepareItemCraftEvent and CraftItemEvent, because both events are not triggered when a item is crafted from a crafter
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 286b11640f739eecf29adac7b9e98fa7b783f424..5b124b3f64e978b05cedd10b097301618ab01613 100644
+index eab5b82cd40e43b155da23a7ecd749abe8616cd7..76dfb33743b07142019c9fc029e3cb92703bc615 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -1446,6 +1446,23 @@ public class CraftEventFactory {
+@@ -1447,6 +1447,23 @@ public class CraftEventFactory {
          Bukkit.getPluginManager().callEvent(crafterCraftEvent);
          return crafterCraftEvent;
      }
