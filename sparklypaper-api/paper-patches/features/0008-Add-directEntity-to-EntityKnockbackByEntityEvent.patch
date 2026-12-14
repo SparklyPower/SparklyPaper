@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: MrPowerGamerBR <git@mrpowergamerbr.com>
+Date: Mon, 14 Dec 2026 20:08:55 -0300
+Subject: [PATCH] Add directEntity to EntityKnockbackByEntityEvent
+
+
+diff --git a/src/main/java/com/destroystokyo/paper/event/entity/EntityKnockbackByEntityEvent.java b/src/main/java/com/destroystokyo/paper/event/entity/EntityKnockbackByEntityEvent.java
+index 6f376e1ac0f2f44255993b3d5b144f5559d13cc3..50e38e8e480335b26c8f0c96352c334dfe7a8ca2 100644
+--- a/src/main/java/com/destroystokyo/paper/event/entity/EntityKnockbackByEntityEvent.java
++++ b/src/main/java/com/destroystokyo/paper/event/entity/EntityKnockbackByEntityEvent.java
+@@ -16,12 +16,34 @@ import org.jspecify.annotations.NullMarked;
+ public class EntityKnockbackByEntityEvent extends EntityPushedByEntityAttackEvent {
+ 
+     private final float knockbackStrength;
++    private final Entity directEntity; // SparklyPaper - Add directEntity to EntityKnockbackByEntityEvent
+ 
+     @ApiStatus.Internal
+     public EntityKnockbackByEntityEvent(final LivingEntity entity, final Entity hitBy, final EntityKnockbackEvent.Cause cause, final float knockbackStrength, final Vector knockback) {
++        // SparklyPaper start - Add directEntity to EntityKnockbackByEntityEvent
++        this(entity, hitBy, hitBy, cause, knockbackStrength, knockback);
++    }
++
++    @ApiStatus.Internal
++    public EntityKnockbackByEntityEvent(final LivingEntity entity, final Entity hitBy, final Entity directEntity, final EntityKnockbackEvent.Cause cause, final float knockbackStrength, final Vector knockback) {
+         super(entity, cause, hitBy, knockback);
+         this.knockbackStrength = knockbackStrength;
++        this.directEntity = directEntity;
++    }
++
++    /**
++     * Gets the entity that directly caused the knockback.
++     * <p>
++     * This is different from {@link #getHitBy()} when the knockback was caused
++     * indirectly: when a wind charge bursts, {@link #getHitBy()} is the entity that
++     * shot the wind charge, while this is the wind charge itself.
++     *
++     * @return the Entity which directly caused the knockback
++     */
++    public Entity getDirectEntity() {
++        return this.directEntity;
+     }
++    // SparklyPaper end
+ 
+     /**
+      * @return the entity which was knocked back
