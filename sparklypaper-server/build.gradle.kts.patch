@@ -41,11 +41,10 @@
  tasks.generateDevelopmentBundle {
      libraryRepositories.addAll(
          "https://repo.maven.apache.org/maven2/",
-@@ -91,7 +_,19 @@
+@@ -91,6 +_,16 @@
      }
  }
  
--val log4jPlugins = sourceSets.create("log4jPlugins")
 +sourceSets {
 +    main {
 +        java { srcDir("../paper-server/src/main/java") }
@@ -56,12 +55,9 @@
 +        resources { srcDir("../paper-server/src/test/resources") }
 +    }
 +}
-+val log4jPlugins = sourceSets.create("log4jPlugins") {
-+    java { srcDir("../paper-server/src/log4jPlugins/java") }
-+}
- configurations.named(log4jPlugins.compileClasspathConfigurationName) {
-     extendsFrom(configurations.compileClasspath.get())
- }
+ 
+ configurations.consumable("runtimeConfiguration") {
+     attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
 @@ -114,7 +_,12 @@
  }
  

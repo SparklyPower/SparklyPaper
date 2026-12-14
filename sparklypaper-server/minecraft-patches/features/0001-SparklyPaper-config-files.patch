@@ -5,10 +5,10 @@ Subject: [PATCH] SparklyPaper config files
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index cf8c0249b89147d49f887b0659ec2229b66fe1c4..00016bcc766f32359097bc3fe7ebfc4d1d8eb3b1 100644
+index c5718a87ea53be98b2cae5e2d77d96067f277311..329dc92583091b77bbd8b1c15ba2952dd8942e63 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -233,6 +233,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -235,6 +235,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              this.setLocalIp(properties.serverIp);
          }
  
@@ -23,8 +23,8 @@ index cf8c0249b89147d49f887b0659ec2229b66fe1c4..00016bcc766f32359097bc3fe7ebfc4d
          // Paper start - initialize global and world-defaults configuration; has to be before CraftServer
          this.paperConfigurations.initializeGlobalConfiguration(this);
          this.paperConfigurations.initializeWorldDefaultsConfiguration(this.registryAccess());
-@@ -250,6 +258,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
-         org.spigotmc.WatchdogThread.doStart(io.papermc.paper.configuration.GlobalConfiguration.get().watchdog.timeoutSeconds, io.papermc.paper.configuration.GlobalConfiguration.get().watchdog.restartOnCrash); // Paper - start watchdog thread
+@@ -253,6 +261,7 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+         if (org.bukkit.craftbukkit.Main.useConsole) this.paperConsole = new com.destroystokyo.paper.console.PaperConsole(this); // Paper - Use pearl
          consoleThread.start(); // Paper - Enhance console tab completions for brigadier commands; start console thread after MinecraftServer.console & PaperConfig are initialized
          io.papermc.paper.command.PaperCommands.registerCommands(this); // Paper - setup /paper command
 +        net.sparklypower.sparklypaper.SparklyPaperCommands.INSTANCE.registerCommands(this); // SparklyPaper - config files

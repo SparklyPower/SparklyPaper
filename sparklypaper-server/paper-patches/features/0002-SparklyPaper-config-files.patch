@@ -29,10 +29,10 @@ index a4874a39e67f510477061039935002f9c862996d..df2e5fbce5c556d5bdefb6d130f003aa
          this.ignoreVanillaPermissions = this.commandsConfiguration.getBoolean("ignore-vanilla-permissions");
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/Main.java b/src/main/java/org/bukkit/craftbukkit/Main.java
-index 9659e3994adafc8bbde42ac4b690aa060ed6b83a..22ac8a6c517d04e5e9a212f42b4c82e4aef100f3 100644
+index 6dc732ffe3cb6caa2183f5d1a7f9de1ca77bcc03..b43ef7afb789e6150864f16bc04309bf4bfa57eb 100644
 --- a/src/main/java/org/bukkit/craftbukkit/Main.java
 +++ b/src/main/java/org/bukkit/craftbukkit/Main.java
-@@ -132,7 +132,14 @@ public class Main {
+@@ -138,7 +138,14 @@ public class Main {
                          .ofType(File.class)
                          .defaultsTo(new File("paper.yml"))
                          .describedAs("Yml file");

@@ -18,10 +18,10 @@ index 464f0a955e2cc7f81001dac03c591ca413da5bea..673f0e02f7d44ff2d12a870477c2981d
                      ((org.bukkit.craftbukkit.block.CraftBlockState) previousState).revertPlace(false);
  
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index c25e68000fe65842bc7d837cb0aa13f70faaef7b..1c5b712e410d58b6184a4ace5e033ab1948671f1 100644
+index 5268b541026efa740ea123f708a91c157d923637..7fe5b44f9dec3c54a99a0d36629e8c33d7ea513f 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -448,9 +448,9 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -456,9 +456,9 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
                  InteractionHand hand = context.getHand();
                  org.bukkit.event.block.BlockPlaceEvent placeEvent = null;
                  if (capturedBlockStates.size() > 1) {

@@ -22,10 +22,10 @@ index c7730b1ba396fa8bc9b25f6c665e1b3c38259baa..41a7a1f6650e1d2812915e9e7b19b3ee
              ItemStack heldProjectile = ProjectileWeaponItem.getHeldProjectile(this, supportedProjectiles);
              return heldProjectile.isEmpty() ? new ItemStack(Items.ARROW) : heldProjectile;
 diff --git a/net/minecraft/world/entity/player/Player.java b/net/minecraft/world/entity/player/Player.java
-index 00075e6e2efaebfb92c3a734c460bdc26af72aad..1ef902839319f208c0ad99b97ac55596970f5cf3 100644
+index 77cd6e5267dd6dbb355051f0368237c70868583e..9b954f8793dc9c34df281576e7c4a6d9f65f3dd8 100644
 --- a/net/minecraft/world/entity/player/Player.java
 +++ b/net/minecraft/world/entity/player/Player.java
-@@ -2125,6 +2125,12 @@ public abstract class Player extends Avatar implements ContainerUser {
+@@ -2134,6 +2134,12 @@ public abstract class Player extends Avatar implements ContainerUser {
              return ItemStack.EMPTY;
          }
  

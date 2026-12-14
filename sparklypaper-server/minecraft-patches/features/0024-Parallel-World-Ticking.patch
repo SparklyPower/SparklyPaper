@@ -73,7 +73,7 @@ index be7eacfbcf94dff3b0a92fa58a9b6908e7692e03..c49ce467c55d109d3f9fa892ff270fe9
          // Paper end
          // CraftBukkit start
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 7d594ba4d743b6d6712c135f5cba1880dc86ae0e..1f06ebf656faa7d05031d328773a48e291ce493c 100644
+index 2a93af3038eea91034fcb379648b437161095b6e..4a53d56b653e7cb270a0c0d90acc8011fc92032c 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -424,6 +424,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -168,10 +168,10 @@ index 7d594ba4d743b6d6712c135f5cba1880dc86ae0e..1f06ebf656faa7d05031d328773a48e2
      }
      // CraftBukkit end
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 00016bcc766f32359097bc3fe7ebfc4d1d8eb3b1..2691c1c1bce38fbbf51b41000f40abb1591b65df 100644
+index 329dc92583091b77bbd8b1c15ba2952dd8942e63..78e4ee64d5f69438198fc2b0d7450baf69de9cd4 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
-@@ -241,6 +241,10 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
+@@ -243,6 +243,10 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
              return false;
          }
          // SparklyPaper end
@@ -196,7 +196,7 @@ index 1c9cf98a70f52489d917745a910b13ea807dc363..ff0a9c3defa93933bb3bd06f1db9564b
              }
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index a211ae47db6afac50637a3f4e3416a210b88b64e..a82aae2d7d5d75797723ba910e4384eb8ebaf232 100644
+index c8fdacb73202dbbd2d8618d7674497fba310acc7..fcfe2de688b56839e17012e17d66689af9a494e7 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -197,7 +197,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -263,7 +263,7 @@ index a211ae47db6afac50637a3f4e3416a210b88b64e..a82aae2d7d5d75797723ba910e4384eb
          // Paper start - extra debug info
          if (entity.valid) {
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea93cf7f7d 100644
+index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da022dd4b0a 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -487,6 +487,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -282,7 +282,7 @@ index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea
          // CraftBukkit start
          if (this.joining) {
              this.joining = false;
-@@ -1602,6 +1604,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1603,6 +1605,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
          ServerLevel newLevel = transition.newLevel();
          ServerLevel oldLevel = this.level();
@@ -290,7 +290,7 @@ index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea
          ResourceKey<Level> lastDimension = oldLevel.dimension();
          // CraftBukkit start
          ResourceKey<net.minecraft.world.level.dimension.LevelStem> oldLevelTypeKey = oldLevel.getTypeKey();
-@@ -1638,6 +1641,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1639,6 +1642,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              return this;
          }
  
@@ -298,7 +298,7 @@ index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea
          this.isChangingDimension = true;
          LevelData levelData = newLevel.getLevelData();
          this.connection.restartClientLoadTimerAfterRespawn(); // Paper - reset client world load status on cross-dimension teleport
-@@ -1969,6 +1973,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1970,6 +1974,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
              return OptionalInt.empty();
          } else {
@@ -311,7 +311,7 @@ index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea
              // CraftBukkit start
              this.containerMenu = menu; // Moved up
              if (!this.isImmobile()) {
-@@ -2064,6 +2074,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2065,6 +2075,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
      @Override
      public void closeContainer(org.bukkit.event.inventory.InventoryCloseEvent.Reason reason) {
@@ -324,7 +324,7 @@ index c98afb40ca2421f2042f0934b3863daec70daf9e..76daea6f09b178bf1cf2901bcaef2fea
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 385a99b17c110e97a1d2755e520133e923fea9fd..c04a403898ddf5d413c5b6f346b0fcdfabaf8a1d 100644
+index 8a6e3dee078ec943ec191ef6b0a4ceaafc3a24e9..dcfa8229a1993c79247a5de8d7ff1be1b182bd49 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
@@ -499,10 +499,10 @@ index 29170f3fcb0cf02059729fa2738e82bbb45dbdd8..867a9d4295be42f11a11d399b62ab22a
          this.containerId = containerId;
      }
 diff --git a/net/minecraft/world/item/ItemStack.java b/net/minecraft/world/item/ItemStack.java
-index 1c5b712e410d58b6184a4ace5e033ab1948671f1..d34cf810342f06f39e421866687d8fffe83af938 100644
+index 7fe5b44f9dec3c54a99a0d36629e8c33d7ea513f..6df275af40abba0eaefe3cad0c53c7781c1751a6 100644
 --- a/net/minecraft/world/item/ItemStack.java
 +++ b/net/minecraft/world/item/ItemStack.java
-@@ -407,8 +407,8 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
+@@ -414,8 +414,8 @@ public final class ItemStack implements DataComponentHolder, ItemInstance {
                  capturedBlockEntities = new java.util.ArrayList<>(level.capturedBlockEntities.values());
                  level.capturedBlockEntities.clear();
  
