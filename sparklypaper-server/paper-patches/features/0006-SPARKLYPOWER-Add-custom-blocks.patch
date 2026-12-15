@@ -4,8 +4,22 @@ Date: Fri, 30 Oct 2026 01:31:48 -0300
 Subject: [PATCH] SPARKLYPOWER Add custom blocks
 
 
+diff --git a/src/main/java/org/bukkit/craftbukkit/block/CraftBlockStates.java b/src/main/java/org/bukkit/craftbukkit/block/CraftBlockStates.java
+index a238403918013160ea7aabc3fa2f6a6fca0bf9d5..ac07eddd7ef8686a7bda2e2596a98316350ba76a 100644
+--- a/src/main/java/org/bukkit/craftbukkit/block/CraftBlockStates.java
++++ b/src/main/java/org/bukkit/craftbukkit/block/CraftBlockStates.java
+@@ -142,6 +142,9 @@ public final class CraftBlockStates {
+         register(BlockEntityTypes.TRIAL_SPAWNER, CraftTrialSpawner.class, CraftTrialSpawner::new);
+         register(BlockEntityTypes.VAULT, CraftVault.class, CraftVault::new);
+         // End generate - CraftBlockEntityStates
++        // SparklyPaper start - SparklyPower Survival custom blocks
++        register(BlockEntityTypes.SPARKLYPOWER_PERSISTENT_DATA_BLOCK, net.sparklypower.sparklypaper.craftbukkit.block.CraftPersistentDataBlock.class, net.sparklypower.sparklypaper.craftbukkit.block.CraftPersistentDataBlock::new);
++        // SparklyPaper end
+     }
+ 
+     private static void register(Material blockType, BlockStateFactory<?> factory) {
 diff --git a/src/test/java/org/bukkit/craftbukkit/legacy/LegacyTest.java b/src/test/java/org/bukkit/craftbukkit/legacy/LegacyTest.java
-index f1f98eb2efd5f28223d203253efc615bfd100105..352a22f6b8eea6b398663a4117acf3226d5acc64 100644
+index f1f98eb2efd5f28223d203253efc615bfd100105..c4da24df0a918e6e2c18212d03c200d71dd4e610 100644
 --- a/src/test/java/org/bukkit/craftbukkit/legacy/LegacyTest.java
 +++ b/src/test/java/org/bukkit/craftbukkit/legacy/LegacyTest.java
 @@ -177,6 +177,9 @@ public class LegacyTest {
@@ -14,7 +28,7 @@ index f1f98eb2efd5f28223d203253efc615bfd100105..352a22f6b8eea6b398663a4117acf322
              Material.YELLOW_POPLAR_LEAVES, Material.YELLOW_WOOL_SLAB, Material.YELLOW_WOOL_STAIRS,
 +            // SparklyPower custom blocks
 +            Material.SPARKLYPOWER_RAINBOW_WOOL, Material.SPARKLYPOWER_RAINBOW_CONCRETE, Material.SPARKLYPOWER_RAINBOW_TERRACOTTA, Material.SPARKLYPOWER_ASPHALT_PLAYER, Material.SPARKLYPOWER_ASPHALT_SERVER, Material.SPARKLYPOWER_ASPHALT_PLAYER_SLAB,
-+            Material.SPARKLYPOWER_ASPHALT_SERVER_SLAB, Material.SPARKLYPOWER_ENDER_HOPPER, Material.SPARKLYPOWER_TRAMPOLINE,
++            Material.SPARKLYPOWER_ASPHALT_SERVER_SLAB, Material.SPARKLYPOWER_ENDER_HOPPER, Material.SPARKLYPOWER_TRAMPOLINE, Material.SPARKLYPOWER_LAUNCHPAD,
              //
              Material.LEGACY_AIR, Material.LEGACY_DEAD_BUSH, Material.LEGACY_BURNING_FURNACE, Material.LEGACY_WALL_SIGN, Material.LEGACY_REDSTONE_TORCH_OFF, Material.LEGACY_SKULL, Material.LEGACY_REDSTONE_COMPARATOR_ON, Material.LEGACY_WALL_BANNER, Material.LEGACY_MONSTER_EGG));
  

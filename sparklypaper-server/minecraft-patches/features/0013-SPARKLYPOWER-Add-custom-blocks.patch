@@ -5,10 +5,10 @@ Subject: [PATCH] SPARKLYPOWER Add custom blocks
 
 
 diff --git a/net/minecraft/references/BlockItemIds.java b/net/minecraft/references/BlockItemIds.java
-index 4a17efd3f7915893dc277c05aed0bdadec150389..93620f98172215475ad9477111620bce6125cbe5 100644
+index 4a17efd3f7915893dc277c05aed0bdadec150389..7702a6a3d149bf7ef5aefeb81a285e15fb26747a 100644
 --- a/net/minecraft/references/BlockItemIds.java
 +++ b/net/minecraft/references/BlockItemIds.java
-@@ -815,4 +815,15 @@ public class BlockItemIds {
+@@ -815,4 +815,16 @@ public class BlockItemIds {
      private static WeatheringCopperCollection<BlockItemId> createSimpleCopper(final String baseName) {
          return WeatheringCopperCollection.prefixWithState(WeatheringCopperCollection.create(baseName)).map(BlockItemId::create);
      }
@@ -23,12 +23,13 @@ index 4a17efd3f7915893dc277c05aed0bdadec150389..93620f98172215475ad9477111620bce
 +    public static final BlockItemId SPARKLYPOWER_ASPHALT_PLAYER_SLAB = BlockItemId.create("sparklypower_asphalt_player_slab");
 +    public static final BlockItemId SPARKLYPOWER_ENDER_HOPPER = BlockItemId.create("sparklypower_ender_hopper");
 +    public static final BlockItemId SPARKLYPOWER_TRAMPOLINE = BlockItemId.create("sparklypower_trampoline");
++    public static final BlockItemId SPARKLYPOWER_LAUNCHPAD = BlockItemId.create("sparklypower_launchpad");
  }
 diff --git a/net/minecraft/world/level/block/Blocks.java b/net/minecraft/world/level/block/Blocks.java
-index 71ff3e831bbe4c49e946664c7ca22634a4e9fecc..f3c001c3d0666975296efdc3334285583b78525d 100644
+index 71ff3e831bbe4c49e946664c7ca22634a4e9fecc..b315b28ac764171f9c3b05cfb90791b02946a960 100644
 --- a/net/minecraft/world/level/block/Blocks.java
 +++ b/net/minecraft/world/level/block/Blocks.java
-@@ -5771,6 +5771,62 @@ public class Blocks {
+@@ -5771,6 +5771,67 @@ public class Blocks {
              .sound(SoundType.SWEET_BERRY_BUSH)
              .pushReaction(PushReaction.POPPED)
      );
@@ -84,15 +85,34 @@ index 71ff3e831bbe4c49e946664c7ca22634a4e9fecc..f3c001c3d0666975296efdc333428558
 +    );
 +    public static final Block SPARKLYPOWER_TRAMPOLINE = register(
 +        BlockItemIds.SPARKLYPOWER_TRAMPOLINE,
-+        Block::new,
-+        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_RED).strength(0.5F).sound(SoundType.GRASS)
++        net.sparklypower.sparklypaper.block.TrampolineBlock::new,
++        BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(0.5F).sound(SoundType.GRASS)
++    );
++    public static final Block SPARKLYPOWER_LAUNCHPAD = register(
++        BlockItemIds.SPARKLYPOWER_LAUNCHPAD,
++        net.sparklypower.sparklypaper.block.LaunchpadBlock::new,
++        BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_LIGHT_BLUE).strength(0.5F).sound(SoundType.GRASS)
 +    );
 +    // SparklyPaper end
  
      private static ToIntFunction<BlockState> litBlockEmission(final int lightEmission) {
          return state -> state.getValue(BlockStateProperties.LIT) ? lightEmission : 0;
+diff --git a/net/minecraft/world/level/block/entity/BlockEntityTypeIds.java b/net/minecraft/world/level/block/entity/BlockEntityTypeIds.java
+index 2a9fb8f1a87b5a5929c8abe372ae8e3c265d7ed8..d711161c693f98752820bafc248948b3b4551624 100644
+--- a/net/minecraft/world/level/block/entity/BlockEntityTypeIds.java
++++ b/net/minecraft/world/level/block/entity/BlockEntityTypeIds.java
+@@ -54,6 +54,9 @@ public class BlockEntityTypeIds {
+     public static final ResourceKey<BlockEntityType<?>> TEST_INSTANCE_BLOCK = create("test_instance_block");
+     public static final ResourceKey<BlockEntityType<?>> COPPER_GOLEM_STATUE = create("copper_golem_statue");
+     public static final ResourceKey<BlockEntityType<?>> POTENT_SULFUR = create("potent_sulfur");
++    // SparklyPaper start - SparklyPower Survival custom blocks
++    public static final ResourceKey<BlockEntityType<?>> SPARKLYPOWER_PERSISTENT_DATA_BLOCK = create("sparklypower_persistent_data_block");
++    // SparklyPaper end
+ 
+     private static ResourceKey<BlockEntityType<?>> create(final String name) {
+         return ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, Identifier.withDefaultNamespace(name));
 diff --git a/net/minecraft/world/level/block/entity/BlockEntityTypes.java b/net/minecraft/world/level/block/entity/BlockEntityTypes.java
-index b7a9d07e49511773ba6d9ceb6603be3596e9ba53..1affdbd5c89dcad16ec9a59c87732e658a5e2027 100644
+index b7a9d07e49511773ba6d9ceb6603be3596e9ba53..26d69e8a5abd8bc99cc1a4a458d3a5b8049f2e67 100644
 --- a/net/minecraft/world/level/block/entity/BlockEntityTypes.java
 +++ b/net/minecraft/world/level/block/entity/BlockEntityTypes.java
 @@ -128,7 +128,7 @@ public class BlockEntityTypes {
@@ -104,3 +124,18 @@ index b7a9d07e49511773ba6d9ceb6603be3596e9ba53..1affdbd5c89dcad16ec9a59c87732e65
      public static final BlockEntityType<ComparatorBlockEntity> COMPARATOR = register(
          BlockEntityTypeIds.COMPARATOR, ComparatorBlockEntity::new, Blocks.COMPARATOR
      );
+@@ -216,6 +216,14 @@ public class BlockEntityTypes {
+         BlockEntityTypeIds.POTENT_SULFUR, PotentSulfurBlockEntity::new, Blocks.POTENT_SULFUR
+     );
+     static final Set<BlockEntityType<?>> OP_ONLY_CUSTOM_DATA = Set.of(COMMAND_BLOCK, LECTERN, SIGN, HANGING_SIGN, MOB_SPAWNER, TRIAL_SPAWNER);
++    // SparklyPaper start - SparklyPower Survival custom blocks
++    public static final BlockEntityType<net.sparklypower.sparklypaper.block.entity.PersistentDataBlockEntity> SPARKLYPOWER_PERSISTENT_DATA_BLOCK = register(
++        BlockEntityTypeIds.SPARKLYPOWER_PERSISTENT_DATA_BLOCK,
++        net.sparklypower.sparklypaper.block.entity.PersistentDataBlockEntity::new,
++        Blocks.SPARKLYPOWER_TRAMPOLINE,
++        Blocks.SPARKLYPOWER_LAUNCHPAD
++    );
++    // SparklyPaper end
+ 
+     private static <T extends BlockEntity> BlockEntityType<T> register(
+         final ResourceKey<BlockEntityType<?>> key, final BlockEntityType.BlockEntitySupplier<? extends T> factory, final Block... validBlocks
