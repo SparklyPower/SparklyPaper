@@ -53,18 +53,29 @@ index 6524073b6cd83b47c0077cf29b8923b6dd74300a..3ff7f49b2bdd127d68aadacec7f24230
      public ClientboundBlockUpdatePacket(final BlockPos pos, final BlockState state) {
          this.pos = pos;
 diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
-index a7eddce16fa0984db0ac98ef17b856ee2bfae7dc..1a50692d61a5f749c1372a6d419b5c9444882be7 100644
+index a7eddce16fa0984db0ac98ef17b856ee2bfae7dc..2d8e78d93a9f2b303b0c2638f24e2136375b211a 100644
 --- a/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
 +++ b/net/minecraft/network/protocol/game/ClientboundLevelChunkPacketData.java
-@@ -39,7 +39,7 @@ public class ClientboundLevelChunkPacketData {
+@@ -39,8 +39,8 @@ public class ClientboundLevelChunkPacketData {
          ClientboundLevelChunkPacketData::new
      );
      private final Map<Heightmap.Types, long[]> heightmaps;
 -    private final byte[] buffer;
+-    private final List<ClientboundLevelChunkPacketData.BlockEntityInfo> blockEntitiesData;
 +    public byte[] buffer; // SparklyPaper - Helpful NMS packet changes: remove final and make public
-     private final List<ClientboundLevelChunkPacketData.BlockEntityInfo> blockEntitiesData;
++    public final List<ClientboundLevelChunkPacketData.BlockEntityInfo> blockEntitiesData; // SparklyPaper - Helpful NMS packet changes: make public
      // Paper start - Handle oversized block entities in chunks
      private final java.util.List<net.minecraft.network.protocol.Packet<?>> extraPackets = new java.util.ArrayList<>();
+     private static final int BLOCK_ENTITY_LIMIT = Integer.getInteger("Paper.excessiveTELimit", 750);
+@@ -158,7 +158,7 @@ public class ClientboundLevelChunkPacketData {
+         return this.heightmaps;
+     }
+ 
+-    private record BlockEntityInfo(byte packedXZ, short y, BlockEntityType<?> type, Optional<CompoundTag> tag) {
++    public record BlockEntityInfo(byte packedXZ, short y, BlockEntityType<?> type, Optional<CompoundTag> tag) { // SparklyPaper - Helpful NMS packet changes: make public
+         public static final StreamCodec<RegistryFriendlyByteBuf, ClientboundLevelChunkPacketData.BlockEntityInfo> STREAM_CODEC = StreamCodec.composite(
+             ByteBufCodecs.BYTE,
+             ClientboundLevelChunkPacketData.BlockEntityInfo::packedXZ,
 diff --git a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java b/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
 index 1b83d541378c98e3517904973e3ea4e33098a914..72561bd15298c29530a5b9e75aa584c5cfc0c8ab 100644
 --- a/net/minecraft/network/protocol/game/ClientboundLevelChunkWithLightPacket.java
