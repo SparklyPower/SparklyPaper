@@ -25,10 +25,10 @@ index c14ceaf5fed0d9f328ce533cd2bb1c6c772c7303..3dc250c33d446dcdf401320c29f79d5c
  
      /**
 diff --git a/src/main/java/org/bukkit/Material.java b/src/main/java/org/bukkit/Material.java
-index ab21533fbf4ec43155b7b621140661fc501ede1a..6f4f1acd3fb551c7f99c9951d61656897885631f 100644
+index ab21533fbf4ec43155b7b621140661fc501ede1a..81e9a243004c4eb60c3db92a819b825ce0eabb8e 100644
 --- a/src/main/java/org/bukkit/Material.java
 +++ b/src/main/java/org/bukkit/Material.java
-@@ -1996,6 +1996,18 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
+@@ -1996,6 +1996,19 @@ public enum Material implements Keyed, Translatable, net.kyori.adventure.transla
      ZOMBIE_HEAD(-1, Skull.class),
      ZOMBIE_WALL_HEAD(-1, WallSkull.class),
      // End generate - Blocks
@@ -43,15 +43,16 @@ index ab21533fbf4ec43155b7b621140661fc501ede1a..6f4f1acd3fb551c7f99c9951d6165689
 +    SPARKLYPOWER_ASPHALT_PLAYER_SLAB(-1, Slab.class),
 +    SPARKLYPOWER_ENDER_HOPPER(-1, Hopper.class),
 +    SPARKLYPOWER_TRAMPOLINE(-1),
++    SPARKLYPOWER_LAUNCHPAD(-1),
 +    // SparklyPaper end
      // ----- Legacy Separator -----
      @Deprecated(since = "1.13", forRemoval = true)
      LEGACY_AIR(0),
 diff --git a/src/main/java/org/bukkit/block/BlockType.java b/src/main/java/org/bukkit/block/BlockType.java
-index d60d9713feea443324bda67903c476c00a93e760..c95e8a7c5674743580eebbfd5242acd0bd50be68 100644
+index d60d9713feea443324bda67903c476c00a93e760..5bf1ee31a8f7dde7d1ace6dec158df1c8ceecbc4 100644
 --- a/src/main/java/org/bukkit/block/BlockType.java
 +++ b/src/main/java/org/bukkit/block/BlockType.java
-@@ -2821,6 +2821,18 @@ public interface BlockType extends RegistryElement<BlockType>, Keyed, Translatab
+@@ -2821,6 +2821,19 @@ public interface BlockType extends RegistryElement<BlockType>, Keyed, Translatab
      BlockType.Typed<WallSkull> ZOMBIE_WALL_HEAD = getBlockType("zombie_wall_head");
      // End generate - BlockType
      //</editor-fold>
@@ -66,6 +67,7 @@ index d60d9713feea443324bda67903c476c00a93e760..c95e8a7c5674743580eebbfd5242acd0
 +    BlockType.Typed<Slab> SPARKLYPOWER_ASPHALT_PLAYER_SLAB = getBlockType("sparklypower_asphalt_player_slab");
 +    BlockType.Typed<Hopper> SPARKLYPOWER_ENDER_HOPPER = getBlockType("sparklypower_ender_hopper");
 +    BlockType.Typed<BlockData> SPARKLYPOWER_TRAMPOLINE = getBlockType("sparklypower_trampoline");
++    BlockType.Typed<BlockData> SPARKLYPOWER_LAUNCHPAD = getBlockType("sparklypower_launchpad");
 +    // SparklyPaper end
  
      @SuppressWarnings("unchecked")
