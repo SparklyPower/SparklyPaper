@@ -324,7 +324,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 8a6e3dee078ec943ec191ef6b0a4ceaafc3a24e9..dcfa8229a1993c79247a5de8d7ff1be1b182bd49 100644
+index 1b83e86b66e1588cbd7cfce4f924c35f2d05a5c4..c5e021cf6205dd3958f58a7fe0d44fda6ac9f7c0 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
@@ -872,10 +872,10 @@ index e17b274f6387dcf7b594ab776b8041a28dd9c34c..c0f5e15761b297b101dd0ddd0eeba072
      // CraftBukkit end
  }
 diff --git a/net/minecraft/world/level/chunk/LevelChunk.java b/net/minecraft/world/level/chunk/LevelChunk.java
-index e78a5ff643ca4b6cec124444798f97babd3c23df..bb4f78b2db164bbd657016e639e3dec83cceeae2 100644
+index 016d0d932f4c30e4b350dff4c692edb56aeda0e6..1d962dcf8df61d8cd1e71e1a2d24d4fcab52ea93 100644
 --- a/net/minecraft/world/level/chunk/LevelChunk.java
 +++ b/net/minecraft/world/level/chunk/LevelChunk.java
-@@ -355,6 +355,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
+@@ -350,6 +350,7 @@ public class LevelChunk extends ChunkAccess implements DebugValueSource, ca.spot
  
      @Override
      public @Nullable BlockState setBlockState(final BlockPos pos, final BlockState state, final @Block.UpdateFlags int flags) {

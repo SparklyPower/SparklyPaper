@@ -5,10 +5,10 @@ Subject: [PATCH] Add per-player chunk rate overrides
 
 
 diff --git a/src/main/java/org/bukkit/entity/Player.java b/src/main/java/org/bukkit/entity/Player.java
-index e763c44f999df2814be8fbc2dfb9eceead2e77db..6ac4eadde5154979058306872f7fcc78363ccd11 100644
+index 42427de7f7c8778f0dc689bbeed0d7593a58593c..b62efe7f3b1f7eb9c60e87ab5f6316a6c349158e 100644
 --- a/src/main/java/org/bukkit/entity/Player.java
 +++ b/src/main/java/org/bukkit/entity/Player.java
-@@ -4095,4 +4095,81 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -4107,4 +4107,81 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
       * @return the post-effects
       */
      PlayerPostEffects postEffects();

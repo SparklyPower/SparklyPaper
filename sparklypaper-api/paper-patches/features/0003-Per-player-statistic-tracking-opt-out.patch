@@ -5,10 +5,10 @@ Subject: [PATCH] Per-player statistic tracking opt-out
 
 
 diff --git a/src/main/java/org/bukkit/entity/Player.java b/src/main/java/org/bukkit/entity/Player.java
-index 6ac4eadde5154979058306872f7fcc78363ccd11..6d99d235c6ab937d4e4db5f708c411cc7d9c50d5 100644
+index b62efe7f3b1f7eb9c60e87ab5f6316a6c349158e..7c718139f1df24df084c5a3955f4b87e2e3ea1db 100644
 --- a/src/main/java/org/bukkit/entity/Player.java
 +++ b/src/main/java/org/bukkit/entity/Player.java
-@@ -4172,4 +4172,27 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
+@@ -4184,4 +4184,27 @@ public interface Player extends HumanEntity, Conversable, OfflinePlayer, PluginM
       */
      @Nullable Long getMaxConcurrentChunkGeneratesOverride();
      // SparklyPaper end

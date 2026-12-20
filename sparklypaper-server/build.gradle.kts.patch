@@ -1,6 +1,6 @@
 --- a/paper-server/build.gradle.kts
 +++ b/paper-server/build.gradle.kts
-@@ -5,10 +_,11 @@
+@@ -5,11 +_,11 @@
  
  plugins {
      `java-library`
@@ -11,6 +11,7 @@
      id("io.papermc.paperweight.core")
 -    id("io.papermc.paperweight.paper-checkstyle")
      id("io.papermc.fill.gradle") version "1.0.14"
+     id("xyz.jpenilla.run-paper") version "3.2.0" apply false
  }
  
 @@ -20,6 +_,16 @@

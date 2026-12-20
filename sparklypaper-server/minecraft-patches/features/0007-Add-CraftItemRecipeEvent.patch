@@ -6,10 +6,10 @@ Subject: [PATCH] Add CraftItemRecipeEvent
 Used when a player OR a crafter block crafts an item, as an alternative to PrepareItemCraftEvent and CraftItemEvent, because both events are not triggered when a item is crafted from a crafter
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 55b100b172f4860755197f3d3f0ebc5227c301fc..a2ad5cce4fd9b0b77eaeb9a77997ba9b7df0e113 100644
+index 6f4c5ca70d01be226f9eb47d86ec688f008dbc31..60f40c5d3cce30afe2cc3b6814aac17b2050f47d 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -3387,6 +3387,21 @@ public class ServerGamePacketListenerImpl
+@@ -3389,6 +3389,21 @@ public class ServerGamePacketListenerImpl
                                  } else {
                                      event = new CraftItemEvent(recipe, inventory, type, slotIndex, click, action);
                                  }

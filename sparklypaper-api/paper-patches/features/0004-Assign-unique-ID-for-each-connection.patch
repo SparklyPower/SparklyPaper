@@ -41,13 +41,13 @@ index 1d0e39a1854c5d9a90c61f02e05f79bd3f4a7fce..412eae37a88f3ca88479ec7fe6e4d976
 +    // SparklyPaper end
  }
 diff --git a/src/main/java/io/papermc/paper/connection/PlayerCommonConnection.java b/src/main/java/io/papermc/paper/connection/PlayerCommonConnection.java
-index 157fc8ffe59718bc31863e568870071cc06644e3..34472cb1d8ae398e09e67061e47e2c4ca9126c4b 100644
+index 11a9980e4b7353a4961bfaf9275351278e633d1e..f49eb847c7c05f3b62b2d2799afa3f8ba0a17105 100644
 --- a/src/main/java/io/papermc/paper/connection/PlayerCommonConnection.java
 +++ b/src/main/java/io/papermc/paper/connection/PlayerCommonConnection.java
-@@ -53,4 +53,8 @@ public interface PlayerCommonConnection extends WritablePlayerCookieConnection,
-      * @return client brand name
+@@ -63,4 +63,8 @@ public interface PlayerCommonConnection extends WritablePlayerCookieConnection,
       */
-     @Nullable String getClientBrandName();
+     @ApiStatus.Experimental
+     ModList getModList();
 +
 +    // SparklyPaper start - assign unique ID for each connection
 +    long getConnectionId();
