@@ -8,7 +8,7 @@ We replaced the `blockEntityTickers` list with a custom list based on fastutil's
 This is WAY FASTER than using `removeAll` with a list of entries to be removed, because we don't need to calculate the identity of each block entity to be removed, and we can jump directly to where the search should begin, giving a performance boost for small removals (because we don't need to loop thru the entire list to find what element should be removed) and a performance boost for big removals (no need to calculate the identity of each block entity).
 
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index 3a76ffbea60f37d166448164baa421ff539e03ac..df3c3fef8d6ceea726e961bc72290527b9355a8c 100644
+index 30aafb8c7f35a187c9d355b3c25fada9d6216ab1..df3c3fef8d6ceea726e961bc72290527b9355a8c 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -116,7 +116,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -20,13 +20,12 @@ index 3a76ffbea60f37d166448164baa421ff539e03ac..df3c3fef8d6ceea726e961bc72290527
      protected final CollectingNeighborUpdater neighborUpdater;
      private final List<TickingBlockEntity> pendingBlockEntityTickers = new ArrayList<>();
      private boolean tickingBlockEntities;
-@@ -1502,14 +1502,10 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1502,13 +1502,10 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          boolean tickBlockEntities = this.tickRateManager().runsNormally();
  
          int tickedEntities = 0; // Paper - rewrite chunk system
 -        // Paper start - Fix MC-117075 use removeAll
--        final it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet<@Nullable TickingBlockEntity> toRemove = new it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet<>();
--        toRemove.add(null);
+-        final it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet<TickingBlockEntity> toRemove = new it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet<>();
 -        for (int tickerIndex = 0; tickerIndex < this.blockEntityTickers.size(); tickerIndex++) {
 +        for (int tickerIndex = 0; tickerIndex < this.blockEntityTickers.size(); tickerIndex++) { // Paper - Fix MC-117075 use removeAll
              final TickingBlockEntity ticker = this.blockEntityTickers.get(tickerIndex);
@@ -37,11 +36,15 @@ index 3a76ffbea60f37d166448164baa421ff539e03ac..df3c3fef8d6ceea726e961bc72290527
              } else if (tickBlockEntities && this.shouldTickBlocksAt(ticker.getPos())) {
                  ticker.tick();
                  // Paper start - rewrite chunk system
-@@ -1520,7 +1516,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1519,11 +1516,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
              }
          }
  
--        this.blockEntityTickers.removeAll(toRemove); // Paper - Fix MC-117075 use removeAll
+-        // Paper start - Fix MC-117075 use removeAll
+-        if (!toRemove.isEmpty()) {
+-            this.blockEntityTickers.removeAll(toRemove);
+-        }
+-        // Paper end - Fix MC-117075 use removeAll
 +        this.blockEntityTickers.removeMarkedEntries(); // SparklyPaper - optimize block entity removals
          this.tickingBlockEntities = false;
      }

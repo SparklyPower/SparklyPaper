@@ -73,7 +73,7 @@ index be7eacfbcf94dff3b0a92fa58a9b6908e7692e03..c49ce467c55d109d3f9fa892ff270fe9
          // Paper end
          // CraftBukkit start
 diff --git a/net/minecraft/server/MinecraftServer.java b/net/minecraft/server/MinecraftServer.java
-index 2a93af3038eea91034fcb379648b437161095b6e..4a53d56b653e7cb270a0c0d90acc8011fc92032c 100644
+index 48024b96dfd2f3aa5dcd5ee298e68f24eb9da1e5..53a07aeb3347b6fdcf860e1ebb1b19beb6e03434 100644
 --- a/net/minecraft/server/MinecraftServer.java
 +++ b/net/minecraft/server/MinecraftServer.java
 @@ -424,6 +424,9 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
@@ -86,7 +86,7 @@ index 2a93af3038eea91034fcb379648b437161095b6e..4a53d56b653e7cb270a0c0d90acc8011
      // Paper start - rewrite chunk system
      private volatile Throwable chunkSystemCrash;
  
-@@ -1803,34 +1806,55 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1804,34 +1807,55 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          this.updateEffectiveRespawnData();
  
          this.isIteratingOverLevels = true; // Paper - Throw exception on world create while being ticked
@@ -159,14 +159,14 @@ index 2a93af3038eea91034fcb379648b437161095b6e..4a53d56b653e7cb270a0c0d90acc8011
          this.isIteratingOverLevels = false; // Paper - Throw exception on world create while being ticked
  
          profiler.popPush("connection");
-@@ -1921,6 +1945,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
+@@ -1923,6 +1947,7 @@ public abstract class MinecraftServer extends ReentrantBlockableEventLoop<TickTa
          Map<ResourceKey<Level>, ServerLevel> oldLevels = this.levels;
          Map<ResourceKey<Level>, ServerLevel> newLevels = new LinkedHashMap<>(oldLevels);
          newLevels.remove(level.dimension());
 +        level.tickExecutor.shutdown(); // SparklyPaper - parallel world ticking (We remove it in here instead of ServerLevel.close() because ServerLevel.close() is never called!)
          this.levels = Collections.unmodifiableMap(newLevels);
+         this.invalidateConsoleCommandData(); // Paper - Console command view
      }
-     // CraftBukkit end
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
 index 329dc92583091b77bbd8b1c15ba2952dd8942e63..78e4ee64d5f69438198fc2b0d7450baf69de9cd4 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
@@ -196,7 +196,7 @@ index 1c9cf98a70f52489d917745a910b13ea807dc363..ff0a9c3defa93933bb3bd06f1db9564b
              }
          }
 diff --git a/net/minecraft/server/level/ServerLevel.java b/net/minecraft/server/level/ServerLevel.java
-index c8fdacb73202dbbd2d8618d7674497fba310acc7..fcfe2de688b56839e17012e17d66689af9a494e7 100644
+index 39c623633fb9b62f9ae53ec0263ddc28b5290516..97a643ef5b4ff1b8d1adc6112f6709d0c0f25ea7 100644
 --- a/net/minecraft/server/level/ServerLevel.java
 +++ b/net/minecraft/server/level/ServerLevel.java
 @@ -197,7 +197,7 @@ public class ServerLevel extends Level implements WorldGenLevel, ServerEntityGet
@@ -324,7 +324,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 1b83e86b66e1588cbd7cfce4f924c35f2d05a5c4..c5e021cf6205dd3958f58a7fe0d44fda6ac9f7c0 100644
+index 2f451c385f7821df041f4371d59bdd074b53a271..a6df1cd6328d62b285de86ea05764196f298def4 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
@@ -353,7 +353,7 @@ index 1b83e86b66e1588cbd7cfce4f924c35f2d05a5c4..c5e021cf6205dd3958f58a7fe0d44fda
          player.isRealPlayer = true; // Paper
          player.loginTime = System.currentTimeMillis(); // Paper - Replace OfflinePlayer#getLastPlayed
          NameAndId gameProfile = player.nameAndId();
-@@ -596,6 +597,7 @@ public abstract class PlayerList {
+@@ -598,6 +599,7 @@ public abstract class PlayerList {
  
      // Paper start - respawn event
      public ServerPlayer respawn(final ServerPlayer serverPlayer, final boolean keepAllPlayerData, final Entity.RemovalReason removalReason, final org.bukkit.event.player.PlayerRespawnEvent.RespawnReason respawnReason) {
@@ -361,7 +361,7 @@ index 1b83e86b66e1588cbd7cfce4f924c35f2d05a5c4..c5e021cf6205dd3958f58a7fe0d44fda
          ServerPlayer.RespawnResult result = serverPlayer.findRespawnPositionAndUseSpawnBlock0(!keepAllPlayerData, TeleportTransition.DO_NOTHING, respawnReason);
          if (result == null) { // disconnected player during the respawn event
              return serverPlayer;
-@@ -608,6 +610,7 @@ public abstract class PlayerList {
+@@ -610,6 +612,7 @@ public abstract class PlayerList {
          serverPlayer.level().removePlayerImmediately(serverPlayer, removalReason);
          ServerLevel level = respawnInfo.newLevel();
          ServerPlayer player = serverPlayer; // Paper - TODO - recreate instance
