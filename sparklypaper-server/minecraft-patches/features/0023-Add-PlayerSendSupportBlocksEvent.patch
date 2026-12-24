@@ -5,10 +5,10 @@ Subject: [PATCH] Add PlayerSendSupportBlocksEvent
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index aebb9150b05b54e2fd7254aee51e346452c32bb1..37ccc99aea84275b10d932e02488d54abd9b22a7 100644
+index 19d096d533408bc16347eef2e17206cbbfae6f78..014cb8821d3e1405ec55c817f8cb4fc49b784996 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1843,6 +1843,7 @@ public class ServerGamePacketListenerImpl
+@@ -1853,6 +1853,7 @@ public class ServerGamePacketListenerImpl
      private void forceSendPlayerSupportBlocks() {
          if (this.tickCount >= this.lastSupportedBlocksSend + 200) {
              this.lastSupportedBlocksSend = this.tickCount;

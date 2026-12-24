@@ -18,7 +18,7 @@ index 638e448bcc36ce0d4b5b1604a851aa66943484ac..48ffbf30d5884fdcfff907715c996006
              if (io.papermc.paper.event.packet.PlayerChunkUnloadEvent.getHandlerList().getRegisteredListeners().length > 0) {
                  new io.papermc.paper.event.packet.PlayerChunkUnloadEvent(player.getBukkitEntity().getWorld().getChunkAt(new ChunkPos(chunkX, chunkZ).longKey()), player.getBukkitEntity()).callEvent();
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 183eb7627c8b393ce7d037eba7b42da022dd4b0a..bc841e2765fe104a3cbd046fa57e0b6825ff98cd 100644
+index 06bbc0c4d0370f9ad395eb0462336fb62f3fd8a6..14163d2c2fff5738eb6720ceae3d49a74241b91d 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -211,6 +211,7 @@ import net.minecraft.world.scores.Scoreboard;
@@ -29,7 +29,7 @@ index 183eb7627c8b393ce7d037eba7b42da022dd4b0a..bc841e2765fe104a3cbd046fa57e0b68
  import org.jspecify.annotations.Nullable;
  import org.slf4j.Logger;
  
-@@ -488,6 +489,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -501,6 +502,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public @Nullable Long maxConcurrentChunkGeneratesOverride = null;
      // SparklyPaper end
      public boolean hasTickedAtLeastOnceInNewWorld = false; // SparklyPaper - parallel world ticking (fixes bug in DreamResourceReset where the inventory is opened AFTER the player has changed worlds, if you click with the quick tp torch in a chest, because the inventory is opened AFTER the player has teleported)
@@ -37,7 +37,7 @@ index 183eb7627c8b393ce7d037eba7b42da022dd4b0a..bc841e2765fe104a3cbd046fa57e0b68
  
      public ServerPlayer(final MinecraftServer server, final ServerLevel level, final GameProfile gameProfile, final ClientInformation clientInformation) {
          super(level, gameProfile);
-@@ -1645,13 +1647,24 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1658,13 +1660,24 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
          ca.spottedleaf.moonrise.common.util.TickThread.ensureOnlyTickThread("Cannot change dimension of a player off-main, from world " + oldLevel.getWorld().getName() + " to world " + newLevel.getWorld().getName()); // SparklyPaper - parallel world ticking (additional concurrency issues logs)
          this.isChangingDimension = true;
          LevelData levelData = newLevel.getLevelData();

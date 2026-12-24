@@ -5,7 +5,7 @@ Subject: [PATCH] SparklyPaper config files
 
 
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index c5718a87ea53be98b2cae5e2d77d96067f277311..329dc92583091b77bbd8b1c15ba2952dd8942e63 100644
+index 3e67e8bee7f238be6e029e95556969fecc8ad703..bdb5577bb4aa6acf1da996ec58ad9a74586daeb2 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
 @@ -235,6 +235,14 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
@@ -32,7 +32,7 @@ index c5718a87ea53be98b2cae5e2d77d96067f277311..329dc92583091b77bbd8b1c15ba2952d
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index a025afc68c447d114774b3b50625863f23532d0a..3a76ffbea60f37d166448164baa421ff539e03ac 100644
+index d2034dfcc35c0d5b2fa16ad174999b8dd28f004f..fe28fd9127417301544db3366f4283681b603b51 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -142,6 +142,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -43,7 +43,7 @@ index a025afc68c447d114774b3b50625863f23532d0a..3a76ffbea60f37d166448164baa421ff
      private final CraftWorld world;
      public org.bukkit.generator.@Nullable ChunkGenerator generator;
  
-@@ -840,6 +841,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -845,6 +846,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          // Paper end - getblock optimisations - cache world height/sections
          final org.bukkit.NamespacedKey worldKey = CraftNamespacedKey.fromMinecraft(dimension.identifier()); // Paper
          this.paperConfig = paperWorldConfigCreator.get(); // Paper - create per world config

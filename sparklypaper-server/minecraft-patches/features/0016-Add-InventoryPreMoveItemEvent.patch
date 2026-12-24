@@ -5,7 +5,7 @@ Subject: [PATCH] Add InventoryPreMoveItemEvent
 
 
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index a65d6725c28f7e57de342b5d0dde753e00bd290f..034e331deeff54f4063b4bd5ebb22d6df9a0e484 100644
+index 56897d4e276d23a8677ffb4828e9044f6856d327..df19c6b6559fffac26b5ffa1da220362d6f81d84 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -230,7 +230,15 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
@@ -69,6 +69,6 @@ index a65d6725c28f7e57de342b5d0dde753e00bd290f..034e331deeff54f4063b4bd5ebb22d6d
 +    }
 +    // SparklyPaper end
 +
-     private static org.bukkit.inventory.Inventory getInventory(final Container container) {
+     public static org.bukkit.inventory.Inventory getInventory(final Container container) {
          final org.bukkit.inventory.Inventory sourceInventory;
          if (container instanceof net.minecraft.world.CompoundContainer compoundContainer) {

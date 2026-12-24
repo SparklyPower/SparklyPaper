@@ -168,7 +168,7 @@ index 48024b96dfd2f3aa5dcd5ee298e68f24eb9da1e5..53a07aeb3347b6fdcf860e1ebb1b19be
          this.invalidateConsoleCommandData(); // Paper - Console command view
      }
 diff --git a/net/minecraft/server/dedicated/DedicatedServer.java b/net/minecraft/server/dedicated/DedicatedServer.java
-index 329dc92583091b77bbd8b1c15ba2952dd8942e63..78e4ee64d5f69438198fc2b0d7450baf69de9cd4 100644
+index bdb5577bb4aa6acf1da996ec58ad9a74586daeb2..b90590a74bf0168e9a5b4728bb3c0adec3956227 100644
 --- a/net/minecraft/server/dedicated/DedicatedServer.java
 +++ b/net/minecraft/server/dedicated/DedicatedServer.java
 @@ -243,6 +243,10 @@ public class DedicatedServer extends MinecraftServer implements ServerInterface
@@ -263,10 +263,10 @@ index 39c623633fb9b62f9ae53ec0263ddc28b5290516..97a643ef5b4ff1b8d1adc6112f6709d0
          // Paper start - extra debug info
          if (entity.valid) {
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da022dd4b0a 100644
+index 0126236a338539474e73d78d4136390235c810b3..06bbc0c4d0370f9ad395eb0462336fb62f3fd8a6 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
-@@ -487,6 +487,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -500,6 +500,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      public @Nullable Long maxConcurrentChunkLoadsOverride = null;
      public @Nullable Long maxConcurrentChunkGeneratesOverride = null;
      // SparklyPaper end
@@ -274,7 +274,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
  
      public ServerPlayer(final MinecraftServer server, final ServerLevel level, final GameProfile gameProfile, final ClientInformation clientInformation) {
          super(level, gameProfile);
-@@ -778,6 +779,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -791,6 +792,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
      @Override
      public void tick() {
@@ -282,7 +282,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          // CraftBukkit start
          if (this.joining) {
              this.joining = false;
-@@ -1603,6 +1605,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1616,6 +1618,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
          ServerLevel newLevel = transition.newLevel();
          ServerLevel oldLevel = this.level();
@@ -290,7 +290,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          ResourceKey<Level> lastDimension = oldLevel.dimension();
          // CraftBukkit start
          ResourceKey<net.minecraft.world.level.dimension.LevelStem> oldLevelTypeKey = oldLevel.getTypeKey();
-@@ -1639,6 +1642,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1652,6 +1655,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
              return this;
          }
  
@@ -298,7 +298,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          this.isChangingDimension = true;
          LevelData levelData = newLevel.getLevelData();
          this.connection.restartClientLoadTimerAfterRespawn(); // Paper - reset client world load status on cross-dimension teleport
-@@ -1970,6 +1974,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -1983,6 +1987,12 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
  
              return OptionalInt.empty();
          } else {
@@ -311,7 +311,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
              // CraftBukkit start
              this.containerMenu = menu; // Moved up
              if (!this.isImmobile()) {
-@@ -2065,6 +2075,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
+@@ -2078,6 +2088,11 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
      }
      @Override
      public void closeContainer(org.bukkit.event.inventory.InventoryCloseEvent.Reason reason) {
@@ -324,7 +324,7 @@ index 6135bf231a2fb67f35efe0bf7cf755f13fb24b05..183eb7627c8b393ce7d037eba7b42da0
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 2f451c385f7821df041f4371d59bdd074b53a271..a6df1cd6328d62b285de86ea05764196f298def4 100644
+index 59f42353635eefd57c1b8c1aa23ea0f6fdfee5da..4ebc0c7dd1886648cb57df2d6bdf4e99ab10d104 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
@@ -353,7 +353,7 @@ index 2f451c385f7821df041f4371d59bdd074b53a271..a6df1cd6328d62b285de86ea05764196
          player.isRealPlayer = true; // Paper
          player.loginTime = System.currentTimeMillis(); // Paper - Replace OfflinePlayer#getLastPlayed
          NameAndId gameProfile = player.nameAndId();
-@@ -598,6 +599,7 @@ public abstract class PlayerList {
+@@ -599,6 +600,7 @@ public abstract class PlayerList {
  
      // Paper start - respawn event
      public ServerPlayer respawn(final ServerPlayer serverPlayer, final boolean keepAllPlayerData, final Entity.RemovalReason removalReason, final org.bukkit.event.player.PlayerRespawnEvent.RespawnReason respawnReason) {
@@ -361,7 +361,7 @@ index 2f451c385f7821df041f4371d59bdd074b53a271..a6df1cd6328d62b285de86ea05764196
          ServerPlayer.RespawnResult result = serverPlayer.findRespawnPositionAndUseSpawnBlock0(!keepAllPlayerData, TeleportTransition.DO_NOTHING, respawnReason);
          if (result == null) { // disconnected player during the respawn event
              return serverPlayer;
-@@ -610,6 +612,7 @@ public abstract class PlayerList {
+@@ -611,6 +613,7 @@ public abstract class PlayerList {
          serverPlayer.level().removePlayerImmediately(serverPlayer, removalReason);
          ServerLevel level = respawnInfo.newLevel();
          ServerPlayer player = serverPlayer; // Paper - TODO - recreate instance
@@ -514,7 +514,7 @@ index 7fe5b44f9dec3c54a99a0d36629e8c33d7ea513f..6df275af40abba0eaefe3cad0c53c778
  
              DataComponentPatch newPatch = this.components.asPatch();
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1cabd037e 100644
+index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43937d52dc 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -168,6 +168,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -525,7 +525,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
      public static @Nullable BlockPos lastPhysicsProblem; // Spigot
      public final Map<ServerExplosion.CacheKey, Float> explosionDensityCache = new java.util.HashMap<>(); // Paper - Optimize explosions
      public java.util.ArrayDeque<net.minecraft.world.level.block.RedstoneTorchBlock.Toggle> redstoneUpdateInfos; // Paper - Faster redstone torch rapid clock removal; Move from Map in BlockRedstoneTorch to here
-@@ -1036,6 +1037,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1041,6 +1042,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public boolean setBlock(final BlockPos pos, final BlockState blockState, final @Block.UpdateFlags int updateFlags, final int updateLimit) {
@@ -533,7 +533,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
          // CraftBukkit start - tree generation
          if (this.captureTreeGeneration) {
              // Paper start - Protect Bedrock and End Portal/Frames from being destroyed
-@@ -1510,7 +1512,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1515,7 +1517,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
                  ticker.tick();
                  // Paper start - rewrite chunk system
                  if ((++tickedEntities & 7) == 0) {
@@ -542,7 +542,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
                  }
                  // Paper end - rewrite chunk system
              }
-@@ -1531,7 +1533,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1536,7 +1538,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
              entity.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.DISCARD);
              // Paper end - Prevent block entity and entity crashes
          }
@@ -551,7 +551,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
      }
  
      // Paper start - Option to prevent armor stands from doing entity lookups
-@@ -1680,6 +1682,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1685,6 +1687,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public @Nullable BlockEntity getBlockEntity(final BlockPos pos) {
@@ -559,7 +559,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
          // Paper start - Perf: Optimize capturedTileEntities lookup
          net.minecraft.world.level.block.entity.BlockEntity blockEntity;
          if (!this.capturedBlockEntities.isEmpty() && (blockEntity = this.capturedBlockEntities.get(pos)) != null) {
-@@ -1696,6 +1699,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1701,6 +1704,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      }
  
      public void setBlockEntity(final BlockEntity blockEntity) {
@@ -567,7 +567,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
          BlockPos pos = blockEntity.getBlockPos();
          if (this.isInValidBounds(pos)) {
              // CraftBukkit start
-@@ -1768,6 +1772,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1773,6 +1777,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public List<Entity> getEntities(final @Nullable Entity except, final AABB bb, final Predicate<? super Entity> selector) {
@@ -575,7 +575,7 @@ index df3c3fef8d6ceea726e961bc72290527b9355a8c..fc9a49dc422e93cf18b61f2d09eef2a1
          Profiler.get().incrementCounter("getEntities");
          // Paper start - rewrite chunk system
          final List<Entity> ret = new java.util.ArrayList<>();
-@@ -2126,8 +2131,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -2131,8 +2136,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      public abstract RecipeAccess recipeAccess();
  
      public BlockPos getBlockRandomPos(final int xo, final int yo, final int zo, final int yMask) {
@@ -748,7 +748,7 @@ index fd8227022d6dd8438ea6764bf1f5646e16394af7..0e88c64f4eab215d51f82a2a288b5e63
          }
      }
 diff --git a/net/minecraft/world/level/block/entity/HopperBlockEntity.java b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
-index 034e331deeff54f4063b4bd5ebb22d6df9a0e484..68b7e2d9723a49d6f0a947b8a924e97c6c819bf2 100644
+index df19c6b6559fffac26b5ffa1da220362d6f81d84..abdf907c5a2cd06bf1581b88f0fe8c718181c106 100644
 --- a/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 +++ b/net/minecraft/world/level/block/entity/HopperBlockEntity.java
 @@ -223,7 +223,8 @@ public class HopperBlockEntity extends RandomizableContainerBlockEntity implemen
