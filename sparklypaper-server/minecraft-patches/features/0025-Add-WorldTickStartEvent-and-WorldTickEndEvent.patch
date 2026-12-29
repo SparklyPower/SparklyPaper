@@ -19,7 +19,7 @@ index 53a07aeb3347b6fdcf860e1ebb1b19beb6e03434..1ff4462705d264cca49d40c1f68c4b4a
                          // SparklyPaper start - track world's MSPT
                          long j = Util.getNanos() - i;
  
-+                        new net.sparklypower.sparklypaper.event.world.WorldTickEndEvent(level.getWorld(), this.tickCount, j).callEvent();
++                        new net.sparklypower.sparklypaper.event.world.WorldTickEndEvent(level.getWorld(), this.tickCount, j / 1_000_000.0).callEvent();
 +                        
                          // These are from the "tickServer" function
                          level.tickTimes5s.add(this.tickCount, j);
