@@ -32,7 +32,7 @@ index 3e67e8bee7f238be6e029e95556969fecc8ad703..bdb5577bb4aa6acf1da996ec58ad9a74
          com.destroystokyo.paper.Metrics.PaperMetrics.startMetrics(); // Paper - start metrics
          com.destroystokyo.paper.VersionHistoryManager.INSTANCE.getClass(); // Paper - load version history now
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index d2034dfcc35c0d5b2fa16ad174999b8dd28f004f..fe28fd9127417301544db3366f4283681b603b51 100644
+index 784c9f28bf826e0c35036b41ddaf353d7399f38c..6510bbd8ecea8b984a7b10e7dbacd8ccc196bc30 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -142,6 +142,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -43,7 +43,7 @@ index d2034dfcc35c0d5b2fa16ad174999b8dd28f004f..fe28fd9127417301544db3366f428368
      private final CraftWorld world;
      public org.bukkit.generator.@Nullable ChunkGenerator generator;
  
-@@ -845,6 +846,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -849,6 +850,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
          // Paper end - getblock optimisations - cache world height/sections
          final org.bukkit.NamespacedKey worldKey = CraftNamespacedKey.fromMinecraft(dimension.identifier()); // Paper
          this.paperConfig = paperWorldConfigCreator.get(); // Paper - create per world config

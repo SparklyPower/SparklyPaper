@@ -5,10 +5,10 @@ Subject: [PATCH] Add directEntity to EntityKnockbackByEntityEvent
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 3880961e5910d0ed117bf2d4d3d0b10a520a427e..90a8ea31e83742abce80cf89ed3c176a3150ac08 100644
+index 6580caae8a6a283090f92bac4e7fdeea34b711c2..c5812e6e29d423838b762210417aa243f782fc1b 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -2281,7 +2281,7 @@ public class CraftEventFactory {
+@@ -2283,7 +2283,7 @@ public class CraftEventFactory {
          final io.papermc.paper.event.entity.EntityKnockbackEvent event;
          apiKnockback = legacyEvent.getFinalKnockback().subtract(currentVelocity);
          if (attacker != null) {

@@ -566,10 +566,10 @@ index ec3343ecbe68b1c2a33f85edb3b527363affa9ba..c9a57666f17f1c3da6be124cd62ea251
          net.minecraft.world.item.ItemStack item = org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(tool);
  
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 5fee12009142db01565b1b3910391fe45a8ec7ca..3880961e5910d0ed117bf2d4d3d0b10a520a427e 100644
+index 141d0dc67b80000123276266b0e3c5b95e2cecee..6580caae8a6a283090f92bac4e7fdeea34b711c2 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -942,7 +942,7 @@ public class CraftEventFactory {
+@@ -944,7 +944,7 @@ public class CraftEventFactory {
          return false;
      }
  
@@ -578,7 +578,7 @@ index 5fee12009142db01565b1b3910391fe45a8ec7ca..3880961e5910d0ed117bf2d4d3d0b10a
  
      public static boolean handleBlockSpreadEvent(LevelAccessor level, BlockPos source, BlockPos target, net.minecraft.world.level.block.state.BlockState state, @net.minecraft.world.level.block.Block.UpdateFlags int flags) {
          return handleBlockSpreadEvent(level, source, target, state, flags, false);
-@@ -958,7 +958,7 @@ public class CraftEventFactory {
+@@ -960,7 +960,7 @@ public class CraftEventFactory {
          CraftBlockState snapshot = CraftBlockStates.getBlockState(level, target);
          snapshot.setBlock(state);
  

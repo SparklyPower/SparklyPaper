@@ -118,24 +118,6 @@ index 1b83d541378c98e3517904973e3ea4e33098a914..72561bd15298c29530a5b9e75aa584c5
  
      @Override
      public PacketType<ClientboundLevelChunkWithLightPacket> type() {
-diff --git a/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java b/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java
-index f324a42371a143bcfe922d980786ee7365bd575a..51f5d08ec0edecc9c372e94f9891e3434a067f76 100644
---- a/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java
-+++ b/net/minecraft/network/protocol/game/ClientboundRotateHeadPacket.java
-@@ -21,6 +21,13 @@ public class ClientboundRotateHeadPacket implements Packet<ClientGamePacketListe
-         this.yHeadRot = yHeadRot;
-     }
- 
-+    // SparklyPaper start - Helpful NMS packet changes: add entity ID constructor
-+    public ClientboundRotateHeadPacket(int entityId, byte headYaw) {
-+        this.entityId = entityId;
-+        this.yHeadRot = headYaw;
-+    }
-+    // SparklyPaper end
-+
-     private ClientboundRotateHeadPacket(final FriendlyByteBuf input) {
-         this.entityId = input.readVarInt();
-         this.yHeadRot = input.readByte();
 diff --git a/net/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket.java b/net/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket.java
 index a66d8fe21b7c162340ea2f6ac0b02de6093ad3b8..afb1173eca4756aa5faa294e6595065e20744820 100644
 --- a/net/minecraft/network/protocol/game/ClientboundSectionBlocksUpdatePacket.java
@@ -170,32 +152,14 @@ index 095b6de365471a82d5ebdc9ba4a6bd8c3ff437aa..93d25d2760a95f9ba28c4ddb13143bae
      private void write(final FriendlyByteBuf output) {
          output.writeVarInt(this.cameraId);
      }
-diff --git a/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java b/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
-index d629aa47eb3f9260fdd78bada8b3249596124109..bbcf738fa225217082b3ab79194f95f77f396bcd 100644
---- a/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
-+++ b/net/minecraft/network/protocol/game/ClientboundSetPassengersPacket.java
-@@ -24,6 +24,13 @@ public class ClientboundSetPassengersPacket implements Packet<ClientGamePacketLi
-         }
-     }
- 
-+    // SparklyPaper start - Helpful NMS packet changes
-+    public ClientboundSetPassengersPacket(final int vehicle, final int[] passengers) {
-+        this.vehicle = vehicle;
-+        this.passengers = passengers;
-+    }
-+    // SparklyPaper end
-+
-     private ClientboundSetPassengersPacket(final FriendlyByteBuf input) {
-         this.vehicle = input.readVarInt();
-         this.passengers = input.readVarIntArray();
 diff --git a/net/minecraft/world/entity/Display.java b/net/minecraft/world/entity/Display.java
-index 2e31948b066053638fe1269550557d43bf53535f..da46355097253c0129a4b21e679bf4d41518b8ff 100644
+index b998de485b702a9e578c6d6aacd5504edf756b43..18c4b417c67f7cf00443ead177c1b14077b43b9e 100644
 --- a/net/minecraft/world/entity/Display.java
 +++ b/net/minecraft/world/entity/Display.java
-@@ -677,7 +677,7 @@ public abstract class Display extends Entity {
-         private static final byte INITIAL_TEXT_OPACITY = -1;
+@@ -678,7 +678,7 @@ public abstract class Display extends Entity {
          public static final int INITIAL_BACKGROUND = 1073741824;
          private static final int INITIAL_LINE_WIDTH = 200;
+         public boolean resolveText = true; // Paper - Don't resolve text from player spawn eggs
 -        private static final EntityDataAccessor<Component> DATA_TEXT_ID = SynchedEntityData.defineId(Display.TextDisplay.class, EntityDataSerializers.COMPONENT);
 +        public static final EntityDataAccessor<Component> DATA_TEXT_ID = SynchedEntityData.defineId(Display.TextDisplay.class, EntityDataSerializers.COMPONENT); // SparklyPaper - Helpful NMS packet changes: make public
          public static final EntityDataAccessor<Integer> DATA_LINE_WIDTH_ID = SynchedEntityData.defineId(Display.TextDisplay.class, EntityDataSerializers.INT);

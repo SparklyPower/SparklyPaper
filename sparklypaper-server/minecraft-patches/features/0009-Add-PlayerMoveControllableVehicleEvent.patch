@@ -5,10 +5,10 @@ Subject: [PATCH] Add PlayerMoveControllableVehicleEvent
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index c8590d5c5160a5cc6fb669ca80ab688ecab6e48e..162747b1559bed338812359cdafc72b62c038f7c 100644
+index 641138147dd6c36f280451fea44845f33d1bf444..24f78ab89550b880be1a0a52d2fbe745ab4f6fb4 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -668,6 +668,31 @@ public class ServerGamePacketListenerImpl
+@@ -664,6 +664,31 @@ public class ServerGamePacketListenerImpl
                      LOGGER.warn("{} (vehicle of {}) moved wrongly! {}", vehicle.getPlainTextName(), this.player.getPlainTextName(), Math.sqrt(movedDist));
                  }
  

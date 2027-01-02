@@ -5,10 +5,10 @@ Subject: [PATCH] Add clickLocation to BlockPlaceEvent
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-index 202520e787db5453066a5ccf04d1380809a7f772..5fee12009142db01565b1b3910391fe45a8ec7ca 100644
+index bf7af185afc4aaa03d3bd33de7e491e1500591b3..141d0dc67b80000123276266b0e3c5b95e2cecee 100644
 --- a/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
 +++ b/src/main/java/org/bukkit/craftbukkit/event/CraftEventFactory.java
-@@ -509,7 +509,7 @@ public class CraftEventFactory {
+@@ -511,7 +511,7 @@ public class CraftEventFactory {
          return event.getResonatedEntities().stream().map((bukkitEntity) -> ((CraftLivingEntity) bukkitEntity).getHandle());
      }
  
@@ -17,7 +17,7 @@ index 202520e787db5453066a5ccf04d1380809a7f772..5fee12009142db01565b1b3910391fe4
          Player cplayer = (Player) player.getBukkitEntity();
          Block clickedBlock = CraftBlock.at(level, clickedPos);
  
-@@ -522,13 +522,13 @@ public class CraftEventFactory {
+@@ -524,13 +524,13 @@ public class CraftEventFactory {
          }
  
          EquipmentSlot handSlot = CraftEquipmentSlot.getHand(hand);
@@ -33,7 +33,7 @@ index 202520e787db5453066a5ccf04d1380809a7f772..5fee12009142db01565b1b3910391fe4
          Player cplayer = (Player) player.getBukkitEntity();
  
          Block clickedBlock = CraftBlock.at(level, clickedPos);
-@@ -537,7 +537,7 @@ public class CraftEventFactory {
+@@ -539,7 +539,7 @@ public class CraftEventFactory {
          boolean canBuild = canBuild(level, cplayer, placedBlock.getX(), placedBlock.getZ());
  
          EquipmentSlot handSlot = CraftEquipmentSlot.getHand(hand);

@@ -263,7 +263,7 @@ index 39c623633fb9b62f9ae53ec0263ddc28b5290516..97a643ef5b4ff1b8d1adc6112f6709d0
          // Paper start - extra debug info
          if (entity.valid) {
 diff --git a/net/minecraft/server/level/ServerPlayer.java b/net/minecraft/server/level/ServerPlayer.java
-index 0126236a338539474e73d78d4136390235c810b3..06bbc0c4d0370f9ad395eb0462336fb62f3fd8a6 100644
+index 9809722adf6e88e64312601f66d20be61194cf37..acb8abce8d045e3c12415112e39c2616b3cd1c75 100644
 --- a/net/minecraft/server/level/ServerPlayer.java
 +++ b/net/minecraft/server/level/ServerPlayer.java
 @@ -500,6 +500,7 @@ public class ServerPlayer extends Player implements ca.spottedleaf.moonrise.patc
@@ -324,7 +324,7 @@ index 0126236a338539474e73d78d4136390235c810b3..06bbc0c4d0370f9ad395eb0462336fb6
          // Paper end - Inventory close reason
          this.connection.send(new ClientboundContainerClosePacket(this.containerMenu.containerId));
 diff --git a/net/minecraft/server/players/PlayerList.java b/net/minecraft/server/players/PlayerList.java
-index 59f42353635eefd57c1b8c1aa23ea0f6fdfee5da..4ebc0c7dd1886648cb57df2d6bdf4e99ab10d104 100644
+index 995669d55aa915961c52a4f5ca417e870332b59a..dc8bf6326f9a43bc8fdc66ce8e30fc30ac8a876d 100644
 --- a/net/minecraft/server/players/PlayerList.java
 +++ b/net/minecraft/server/players/PlayerList.java
 @@ -116,7 +116,7 @@ public abstract class PlayerList {
@@ -514,7 +514,7 @@ index 7fe5b44f9dec3c54a99a0d36629e8c33d7ea513f..6df275af40abba0eaefe3cad0c53c778
  
              DataComponentPatch newPatch = this.components.asPatch();
 diff --git a/net/minecraft/world/level/Level.java b/net/minecraft/world/level/Level.java
-index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43937d52dc 100644
+index b4e23a7cbc2ffbd9470e883395eb413b1d486478..b319a8f4918a4ad29f7a1e7d41d6e3a94f25988b 100644
 --- a/net/minecraft/world/level/Level.java
 +++ b/net/minecraft/world/level/Level.java
 @@ -168,6 +168,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
@@ -525,7 +525,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
      public static @Nullable BlockPos lastPhysicsProblem; // Spigot
      public final Map<ServerExplosion.CacheKey, Float> explosionDensityCache = new java.util.HashMap<>(); // Paper - Optimize explosions
      public java.util.ArrayDeque<net.minecraft.world.level.block.RedstoneTorchBlock.Toggle> redstoneUpdateInfos; // Paper - Faster redstone torch rapid clock removal; Move from Map in BlockRedstoneTorch to here
-@@ -1041,6 +1042,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1045,6 +1046,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public boolean setBlock(final BlockPos pos, final BlockState blockState, final @Block.UpdateFlags int updateFlags, final int updateLimit) {
@@ -533,7 +533,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
          // CraftBukkit start - tree generation
          if (this.captureTreeGeneration) {
              // Paper start - Protect Bedrock and End Portal/Frames from being destroyed
-@@ -1515,7 +1517,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1519,7 +1521,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
                  ticker.tick();
                  // Paper start - rewrite chunk system
                  if ((++tickedEntities & 7) == 0) {
@@ -542,7 +542,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
                  }
                  // Paper end - rewrite chunk system
              }
-@@ -1536,7 +1538,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1540,7 +1542,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
              entity.discard(org.bukkit.event.entity.EntityRemoveEvent.Cause.DISCARD);
              // Paper end - Prevent block entity and entity crashes
          }
@@ -551,7 +551,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
      }
  
      // Paper start - Option to prevent armor stands from doing entity lookups
-@@ -1685,6 +1687,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1689,6 +1691,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public @Nullable BlockEntity getBlockEntity(final BlockPos pos) {
@@ -559,7 +559,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
          // Paper start - Perf: Optimize capturedTileEntities lookup
          net.minecraft.world.level.block.entity.BlockEntity blockEntity;
          if (!this.capturedBlockEntities.isEmpty() && (blockEntity = this.capturedBlockEntities.get(pos)) != null) {
-@@ -1701,6 +1704,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1705,6 +1708,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      }
  
      public void setBlockEntity(final BlockEntity blockEntity) {
@@ -567,7 +567,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
          BlockPos pos = blockEntity.getBlockPos();
          if (this.isInValidBounds(pos)) {
              // CraftBukkit start
-@@ -1773,6 +1777,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -1777,6 +1781,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
  
      @Override
      public List<Entity> getEntities(final @Nullable Entity except, final AABB bb, final Predicate<? super Entity> selector) {
@@ -575,7 +575,7 @@ index a243fb9273c00f4e3b7c1c40d9624ec8c1cfa7c1..1cb907d18e119adc5ddfeea4d5764e43
          Profiler.get().incrementCounter("getEntities");
          // Paper start - rewrite chunk system
          final List<Entity> ret = new java.util.ArrayList<>();
-@@ -2131,8 +2136,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
+@@ -2135,8 +2140,7 @@ public abstract class Level implements LevelAccessor, AutoCloseable, ca.spottedl
      public abstract RecipeAccess recipeAccess();
  
      public BlockPos getBlockRandomPos(final int xo, final int yo, final int zo, final int yMask) {

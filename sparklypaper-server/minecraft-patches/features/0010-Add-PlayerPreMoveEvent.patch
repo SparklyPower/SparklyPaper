@@ -5,10 +5,10 @@ Subject: [PATCH] Add PlayerPreMoveEvent
 
 
 diff --git a/net/minecraft/server/network/ServerGamePacketListenerImpl.java b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-index 162747b1559bed338812359cdafc72b62c038f7c..19d096d533408bc16347eef2e17206cbbfae6f78 100644
+index 24f78ab89550b880be1a0a52d2fbe745ab4f6fb4..1c105835e1f94635c804f10b0c699acd9cd17f0c 100644
 --- a/net/minecraft/server/network/ServerGamePacketListenerImpl.java
 +++ b/net/minecraft/server/network/ServerGamePacketListenerImpl.java
-@@ -1545,8 +1545,8 @@ public class ServerGamePacketListenerImpl
+@@ -1542,8 +1542,8 @@ public class ServerGamePacketListenerImpl
          final double requestedZ,
          final float requestedYRot,
          final float requestedXRot,
@@ -19,7 +19,7 @@ index 162747b1559bed338812359cdafc72b62c038f7c..19d096d533408bc16347eef2e17206cb
      ) {
          double targetX = clampHorizontal(requestedX);
          double targetY = clampVertical(requestedY);
-@@ -1646,7 +1646,7 @@ public class ServerGamePacketListenerImpl
+@@ -1639,7 +1639,7 @@ public class ServerGamePacketListenerImpl
                  xDist = targetX - this.lastGoodX; // Paper - diff on change, used for checking large move vectors above
                  yDist = targetY - this.lastGoodY; // Paper - diff on change, used for checking large move vectors above
                  zDist = targetZ - this.lastGoodZ; // Paper - diff on change, used for checking large move vectors above
@@ -28,7 +28,7 @@ index 162747b1559bed338812359cdafc72b62c038f7c..19d096d533408bc16347eef2e17206cb
                  if (this.player.onGround() && !isOnGround && movedUpwards) {
                      // Paper start - Add PlayerJumpEvent
                      org.bukkit.entity.Player player = this.getCraftPlayer();
-@@ -1667,6 +1667,22 @@ public class ServerGamePacketListenerImpl
+@@ -1660,6 +1660,22 @@ public class ServerGamePacketListenerImpl
  
                  boolean playerStandsOnSomething = this.player.verticalCollisionBelow;
                  this.player.move(MoverType.PLAYER, new Vec3(xDist, yDist, zDist));
