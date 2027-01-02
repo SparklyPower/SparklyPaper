@@ -23,17 +23,20 @@ jobs:
         run: git config --global user.email "actions@github.com" && git config --global user.name "Github Actions"
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
+      # Anything that only exists for SparklyPower (custom blocks, legacy NBT remapper, etc) must be deleted here
+      - name: Delete SparklyPower-specific patches and classes
+        run: |
+          rm sparklypaper-api/paper-patches/features/*-SPARKLYPOWER-*.patch
+          rm sparklypaper-server/minecraft-patches/features/*-SPARKLYPOWER-*.patch
+          rm sparklypaper-server/paper-patches/features/*-SPARKLYPOWER-*.patch
+          cd sparklypaper-server/src/main/kotlin/net/sparklypower/sparklypaper
+          rm -r block craftbukkit LegacyNBTRemapper.kt
       - name: Apply Patches
-        run: ./gradlew applyAllPatches
+        run: ./gradlew -PsparklypaperImplementationVersionSuffix= applyAllPatches
       - name: Build
-        run: ./gradlew build
-      - name: Publish publications and dev bundle
-        run: ./gradlew -PpublishDevBundle publishMavenPublicationToPerfectDreamsRepository :sparklypaper-server:publishDevBundlePublicationToPerfectDreamsRepository
-        env:
-          ORG_GRADLE_PROJECT_PerfectDreamsUsername: ${{ secrets.PERFECTDREAMS_REPO_USERNAME }}
-          ORG_GRADLE_PROJECT_PerfectDreamsPassword: ${{ secrets.PERFECTDREAMS_REPO_PASSWORD }}
+        run: ./gradlew -PsparklypaperImplementationVersionSuffix= build
       - name: Create Paperclip JAR
-        run: ./gradlew createPaperclipJar
+        run: ./gradlew -PsparklypaperImplementationVersionSuffix= createPaperclipJar
       - uses: actions/upload-artifact@v4
         name: "Upload Mojang Mappings Paperclip JAR"
         with:

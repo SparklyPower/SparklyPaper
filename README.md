@@ -6,7 +6,7 @@
 <h1 align="center">✨ SparklyPaper ✨</h1>
 </p>
 
-![Minecraft Version](https://badgen.now.sh/badge/minecraft%20version/26.4/blue) ![Blazing Fast](https://badgen.now.sh/badge/speed/blazing%20%F0%9F%94%A5/green)
+![Minecraft Version](https://badgen.now.sh/badge/minecraft%20version/26.4.1/blue) ![Blazing Fast](https://badgen.now.sh/badge/speed/blazing%20%F0%9F%94%A5/green)
 
 SparklyPower's Paper fork, making large servers snappier with high-performance optimizations and improvements! Focused on performance improvements for Survival servers with high player counts.
 
@@ -133,12 +133,8 @@ If you only care about some of the patches included in SparklyPaper, it is bette
 
 ## Downloads
 
-> [!CAUTION]
-> Since SparklyPaper 1.21.4, the build without the Parallel World Ticking feature was removed due to changes in the build tooling. If you really want SparklyPaper without it, you can build it manually and remove the parallel world ticking patches, and remove the associated classes from the `sparklypaper-server/src/main/` folder.
-
-> [!CAUTION]
-> Since SparklyPaper 1.21.4, the option to download a Reobf (Spigot Mappings) JAR was removed because Paper deprecated reobf JARs. If you really want SparklyPaper with reobf mappings, you need to build it yourself and enable Paperweight's debug mode.
-
-* **SparklyPaper:** https://github.com/SparklyPower/SparklyPaper/actions/workflows/build.yml
+Download SparklyPaper from [here](https://github.com/SparklyPower/SparklyPaper/actions/workflows/build.yml)!
 
 Click on a workflow run, scroll down to the Artifacts, and download!
+
+SparklyPaper also has a [SparklyPower flavored build](https://github.com/SparklyPower/SparklyPaper/actions/workflows/build-sparklypower.yml). Because it contains changes that WILL break your server if you don't have the necessary plugins, you SHOULD NOT use it in your own server!

@@ -73,7 +73,7 @@
      implementation(platform("ca.spottedleaf.leafpile:bom:1.3.3"))
      implementation("ca.spottedleaf.leafpile:common")
      implementation("ca.spottedleaf.leafpile:concurrentutil")
-@@ -174,9 +_,14 @@
+@@ -174,9 +_,15 @@
          val build = System.getenv("BUILD_NUMBER") ?: null
          val buildTime = providers.environmentVariable("BUILD_STARTED_AT").map(Instant::parse).orElse(Instant.EPOCH).get()
          val gitHash = git.exec(providers, "rev-parse", "--short=7", "HEAD").get().trim()
@@ -82,8 +82,9 @@
          val date = git.exec(providers, "show", "-s", "--format=%ci", gitHash).get().trim()
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
 +        // SparklyPaper start
-+        if (project.hasProperty("sparklypaperImplementationVersionSuffix")) {
-+            implementationVersion += "/${project.property("sparklypaperImplementationVersionSuffix")}"
++        val versionSuffix = project.findProperty("sparklypaperImplementationVersionSuffix")?.toString() ?: "sparklypower" // An empty property removes the suffix
++        if (versionSuffix.isNotEmpty()) {
++            implementationVersion += "/$versionSuffix"
 +        }
 +        // SparklyPaper end
          attributes(
